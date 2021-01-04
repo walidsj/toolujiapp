@@ -3,10 +3,13 @@ import { Helmet } from 'react-helmet'
 import NavigationBar from '../components/NavigationBar'
 import axios from 'axios'
 import user from './user.png'
+import Loader from 'react-loader-spinner'
 
 class Home extends React.Component {
 
    state = {
+      loading: false,
+      indicator: 'Masukkan NPM.',
       mahasiswa: []
    }
 
@@ -22,29 +25,49 @@ class Home extends React.Component {
    }
 
    handleNpmChange = (e) => {
-      let npmInput = e.target.value
+      let npm = e.target.value
 
-      if (npmInput !== '' && npmInput.length === 10) {
-         axios.get('https://data.staner.id/api20/mahasiswa?access_token=stanerid&npm=' + npmInput)
-            .then(res => {
-               let mahasiswaData = res.data.data[0]
-               this.setState({
-                  mahasiswa: {
-                     nama: mahasiswaData.nama,
-                     prodi: mahasiswaData.prodi,
-                     kelas: mahasiswaData.kelas,
-                     npm: mahasiswaData.npm
+      if (npm !== '' && npm.length === 10) {
+         this.setState({ loading: true }, () => {
+            axios.post('https://data.staner.id/api20/mahasiswa', { npm: npm }, {
+               headers: {
+                  'Access-Control-Allow-Origin': '*',
+                  'Content-Type': 'application/x-www-form-urlencoded',
+                  'access_token': 'stanerid'
+               }
+             })
+               .then(res => {
+                  if (res.data.status === true) {
+                     let mahasiswa = res.data.data[0]
+                     this.setState({
+                        loading: false,
+                        mahasiswa: mahasiswa
+                     })
+                  } else {
+                     this.setState({
+                        loading: false
+                     })
+                     this.setNullState()
                   }
+               }).catch(err => {
+                  this.setState({
+                        indicator: 'Mahasiswa tidak ditemukan.',
+                        loading: false
+                  })
+                  this.setNullState()
                })
-            }).catch(err => {
-               this.setNullState()
-            })
+         })
       } else {
+         this.setState({
+            indicator: 'NPM tidak valid.'
+         })
          this.setNullState()
       }
    }
 
    render() {
+      const loading = this.state.loading
+
       return (
       <Fragment>
          <Helmet>
@@ -63,11 +86,14 @@ class Home extends React.Component {
                               </div>
                            
                               <div className="form-group text-center mt-4 mb-0">
-                                 <img src={user} height="72" width="72" alt={this.state.mahasiswa.nama || 'Not Found'} />
+                                 <img src={user} height="72" width="72" alt={this.state.mahasiswa.nama} />
                               </div>
                               <div className="form-group mt-0 mb-0 text-center">
-                                 <span className="font-weight-bolder">{this.state.mahasiswa.nama || 'Not Found'}</span>
+                                 <span className="font-weight-bolder">{ this.state.mahasiswa.nama || (loading ? 'Loading...' : this.state.indicator) }</span>
                               </div>
+                              {loading &&
+                                <center><Loader type="ThreeDots" color="#2BAD60" height="32" /></center>
+                              }
                               <div className="form-group mt-0 mb-0 text-center">
                                     <span>{this.state.mahasiswa.prodi}</span>
                               </div>
