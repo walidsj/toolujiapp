@@ -43,9 +43,7 @@ class Home extends React.Component {
       }
    }
 
-   handleNpmChange = (e) => {
-      let npm = e.target.value
-
+   getDataMahasiswa = (npm) => {
       if (npm !== '' && npm.length === 10) {
          this.setState({ loading: true }, () => {
             axios.get('https://data.staner.id/api20/mahasiswa?access_token=stanerid&npm=' + npm)
@@ -80,6 +78,11 @@ class Home extends React.Component {
       }
    }
 
+   handleNpmChange = (e) => {
+      let npm = e.target.value
+      this.getDataMahasiswa(npm)
+   }
+
    render() {
       return (
       <Fragment>
@@ -109,6 +112,7 @@ class Home extends React.Component {
                                           this.setState({
                                              dataBarcode: result.text
                                           })
+                                          this.getDataMahasiswa(this.state.dataBarcode)
                                        }
                                        else {
                                           this.setState({
