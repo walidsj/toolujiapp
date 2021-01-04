@@ -45,7 +45,7 @@ class Home extends React.Component {
 
    getDataMahasiswa = (npm) => {
       if (npm !== '' && npm.length === 10) {
-         this.setState({ loading: true, statusBarcode: 'mencari mahasiswa...' }, () => {
+         this.setState({ loading: true, statusBarcode: npm + ' mencari mahasiswa...' }, () => {
             axios.get('https://data.staner.id/api20/mahasiswa?access_token=stanerid&npm=' + npm)
                .then(res => {
                      let mahasiswa = res.data.data[0]
