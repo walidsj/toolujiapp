@@ -14,7 +14,7 @@ class Home extends React.Component {
       loading: false,
       indicator: 'Masukkan NPM.',
       mahasiswa: [],
-      dataBarcode: 'scanning...',
+      statusBarcode: 'scanning...',
       showBarcode: false,
    }
 
@@ -45,7 +45,7 @@ class Home extends React.Component {
 
    getDataMahasiswa = (npm) => {
       if (npm !== '' && npm.length === 10) {
-         this.setState({ loading: true, showBarcode: false, dataBarcode: 'processing...'}, () => {
+         this.setState({ loading: true, showBarcode: false, statusBarcode: 'loading...'}, () => {
             axios.get('https://data.staner.id/api20/mahasiswa?access_token=stanerid&npm=' + npm)
                .then(res => {
                   if (res.data.status === true) {
@@ -53,7 +53,7 @@ class Home extends React.Component {
                      this.setState({
                         loading: false,
                         mahasiswa: mahasiswa,
-                        dataBarcode: 'scan berhasil'
+                        statusBarcode: 'scan success'
                      })
                      // console.log(this.state.mahasiswa.prodi_id)
                   } else {
@@ -88,7 +88,7 @@ class Home extends React.Component {
       return (
       <Fragment>
          <Helmet>
-            <title>Tool Ujian Universal</title>
+            <title>Tool Ujian</title>
          </Helmet>
          <NavigationBar />
          <div id="section" className="container">
@@ -100,7 +100,7 @@ class Home extends React.Component {
                               <div className="form-group">
                                  <small className="font-weight-bold">Masukkan NPM</small>
                                  <div className="input-group mb-3">
-                                    <input type="number" placeholder={(this.state.showBarcode) ? (this.state.dataBarcode) ? this.state.dataBarcode : 'scanning...' : 'No. Pokok Mahasiswa'} className="form-control" onChange={this.handleNpmChange} />
+                                    <input type="number" placeholder={(this.state.showBarcode ? this.state.statusBarcode : 'No. Pokok Mahasiswa')} className="form-control" onChange={this.handleNpmChange} />
                                     <button className="btn btn-primary" onClick={this.handleScanBarcode}>{(this.state.showBarcode ? 'TUTUP!' : 'SCAN!')}</button>
                                  </div>
                               </div>
@@ -111,14 +111,11 @@ class Home extends React.Component {
                                     height={300}
                                     onUpdate={(err, res) => {
                                        if (res) {
-                                          this.setState({
-                                             dataBarcode: res.text
-                                          })
                                           this.getDataMahasiswa(res.text)
                                        }
                                        else {
                                           this.setState({
-                                             dataBarcode: false
+                                             statusBarcode: 'scan failed. rescaning...'
                                           })
                                        }
                                     }}
