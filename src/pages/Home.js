@@ -112,7 +112,7 @@ class Home extends React.Component {
                                           this.setState({
                                              dataBarcode: result.text
                                           })
-                                          this.getDataMahasiswa(this.state.dataBarcode)
+                                          this.getDataMahasiswa(result.text)
                                        }
                                        else {
                                           this.setState({
