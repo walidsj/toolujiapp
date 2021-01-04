@@ -107,8 +107,7 @@ class Home extends React.Component {
                                           this.setState({ statusBarcode: res.text }, () => {
                                              this.getDataMahasiswa(res.text)
                                           })
-                                       }
-                                       else {
+                                       } else {
                                           this.setState({
                                              statusBarcode: 'scan failed. rescaning...'
                                           })
