@@ -18,7 +18,7 @@ class Home extends React.Component {
       showBarcode: false,
    }
 
-   setNullState = () => {
+   setNullMahasiswaState = () => {
       this.setState({
          mahasiswa: {
             nama: '',
@@ -34,7 +34,7 @@ class Home extends React.Component {
       let showBarcode = this.state.showBarcode
       if (showBarcode === false) {
          this.setState({ showBarcode: true }, () => {
-            console.log('siap dimulai')
+            this.setNullMahasiswaState()
          })
       } else {
          this.setState({
@@ -60,7 +60,7 @@ class Home extends React.Component {
                      this.setState({
                         loading: false
                      })
-                     this.setNullState()
+                     this.setNullMahasiswaState()
                   }
                }).catch(err => {
                   this.setState({
@@ -68,14 +68,14 @@ class Home extends React.Component {
                         loading: false
                   })
                   console.clear()
-                  this.setNullState()
+                  this.setNullMahasiswaState()
                })
          })
       } else {
          this.setState({
             indicator: 'NPM tidak valid.'
          })
-         this.setNullState()
+         this.setNullMahasiswaState()
       }
    }
 
