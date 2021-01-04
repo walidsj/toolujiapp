@@ -56,7 +56,7 @@ class Home extends React.Component {
                <div className="card shadow-sm">
                   <div className="card-body">
                      <div className="row">
-                           <div className="col-md-6">
+                           <div className="col-md-6 mb-4">
                               <div className="form-group">
                               <small className="font-weight-bold">Masukkan NPM</small>
                               <input type="number" placeholder="No. Pokok Mahasiswa" className="form-control" onChange={this.handleNpmChange} />
@@ -74,7 +74,7 @@ class Home extends React.Component {
                               <div className="form-group mt-0 mb-0 text-center">
                                     <span>{this.state.mahasiswa.npm}</span>
                               </div>
-                              <div className="form-group mt-0 mb-0 text-center">
+                              <div className="form-group mt-0 text-center">
                                     <span>{this.state.mahasiswa.kelas}</span>
                               </div>
                         </div>
