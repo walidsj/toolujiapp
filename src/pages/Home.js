@@ -45,7 +45,7 @@ class Home extends React.Component {
 
    getDataMahasiswa = (npm) => {
       if (npm !== '' && npm.length === 10) {
-         this.setState({ loading: true, statusBarcode: 'loading...'}, () => {
+         this.setState({ loading: true, statusBarcode: 'loading...', showBarcode: false}, () => {
             axios.get('https://data.staner.id/api20/mahasiswa?access_token=stanerid&npm=' + npm)
                .then(res => {
                      let mahasiswa = res.data.data[0]
@@ -53,7 +53,6 @@ class Home extends React.Component {
                         loading: false,
                         mahasiswa: mahasiswa,
                         statusBarcode: 'scan success',
-                        showBarcode: false
                      })
                      // console.log(this.state.mahasiswa.prodi_id)
                }).catch(err => {
@@ -118,9 +117,11 @@ class Home extends React.Component {
                                     />
                                     </center>
                               }
-                              <div className="form-group text-center mt-4 mb-0">
-                                 <img src={user} height="72" width="72" alt={this.state.mahasiswa.nama} />
-                              </div>
+                              {!this.state.loading &&
+                                 <div className="form-group text-center mt-4 mb-0">
+                                    <img src={user} height="72" width="72" alt={this.state.mahasiswa.nama} />
+                                 </div>
+                              }
                               <div className="form-group mt-0 mb-0 text-center">
                                  <span className="font-weight-bolder">{ this.state.mahasiswa.nama || (this.state.loading ? 'Loading...' : this.state.indicator) }</span>
                               </div>
