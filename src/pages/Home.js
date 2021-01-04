@@ -1,6 +1,7 @@
 import React, { Fragment } from 'react'
 import { Helmet } from 'react-helmet'
 import NavigationBar from '../components/NavigationBar'
+import BarcodeScannerComponent from 'react-webcam-barcode-scanner'
 import axios from 'axios'
 import user from '../resources/user.png'
 import Loader from 'react-loader-spinner'
@@ -12,7 +13,8 @@ class Home extends React.Component {
    state = {
       loading: false,
       indicator: 'Masukkan NPM.',
-      mahasiswa: []
+      mahasiswa: [],
+      dataBarcode: 'not found'
    }
 
    setNullState = () => {
@@ -74,6 +76,23 @@ class Home extends React.Component {
          </Helmet>
          <NavigationBar />
          <div id="section" className="container">
+            <BarcodeScannerComponent
+               width={500}
+               height={500}
+               onUpdate={(err, result) => {
+                  if (result) {
+                     this.setState({
+                        dataBarcode: result.text
+                     })
+                  }
+                  else {
+                     this.setState({
+                        dataBarcode: 'not found. try again.'
+                     })
+                  }
+               }}
+               />
+            <p>{this.state.dataBarcode}</p>
             <div className="row justify-content-center">
                <div className="card border-0">
                   <div className="card-body">
