@@ -106,9 +106,10 @@ class Home extends React.Component {
                                  </div>
                               </div>
                               {this.state.showBarcode &&
+                                 <center>
                                  <BarcodeScannerComponent
-                                    width={200}
-                                    height={200}
+                                    width={300}
+                                    height={300}
                                     onUpdate={(err, result) => {
                                        if (result) {
                                           this.setState({
@@ -123,6 +124,7 @@ class Home extends React.Component {
                                        }
                                     }}
                                     />
+                                    </center>
                               }
                               <div className="form-group text-center mt-4 mb-0">
                                  <img src={user} height="72" width="72" alt={this.state.mahasiswa.nama} />
