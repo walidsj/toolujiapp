@@ -1,0 +1,67 @@
+[
+        {
+            "id": "1",
+            "kode": "d3akt",
+            "nama": "D-III Akuntansi"
+        },
+        {
+            "id": "2",
+            "kode": "d3aktap",
+            "nama": "D-III Akuntansi Alih Program"
+        },
+        {
+            "id": "3",
+            "kode": "d4aktreg",
+            "nama": "D-IV Akuntansi (Reguler)"
+        },
+        {
+            "id": "4",
+            "kode": "d4aktapnonakt",
+            "nama": "D-IV Akuntansi Alih Program (Non Akt)"
+        },
+        {
+            "id": "5",
+            "kode": "d3pjk",
+            "nama": "D-III Pajak"
+        },
+        {
+            "id": "6",
+            "kode": "d3pjkap",
+            "nama": "D-III Pajak Alih Program"
+        },
+        {
+            "id": "7",
+            "kode": "d3pbb",
+            "nama": "D-III PBB/Penilai"
+        },
+        {
+            "id": "8",
+            "kode": "d3pbbap",
+            "nama": "D-III PBB/Penilai Alih Program"
+        },
+        {
+            "id": "9",
+            "kode": "d3bc",
+            "nama": "D-III Kepabeanan Dan Cukai"
+        },
+        {
+            "id": "10",
+            "kode": "d3bcap",
+            "nama": "D-III Kepabeanan Dan Cukai Alih Program"
+        },
+        {
+            "id": "11",
+            "kode": "d3kbn",
+            "nama": "D-III Kebendaharaan Negara"
+        },
+        {
+            "id": "12",
+            "kode": "d3kbnap",
+            "nama": "D-III Kebendaharaan Negara Alih Program"
+        },
+        {
+            "id": "13",
+            "kode": "d3ma",
+            "nama": "D-III Manajemen Aset"
+        }
+    ]

@@ -2,8 +2,10 @@ import React, { Fragment } from 'react'
 import { Helmet } from 'react-helmet'
 import NavigationBar from '../components/NavigationBar'
 import axios from 'axios'
-import user from './user.png'
+import user from '../resources/user.png'
 import Loader from 'react-loader-spinner'
+import matkul from '../resources/matkul.json'
+import prodi from '../resources/prodi.json'
 
 class Home extends React.Component {
 
@@ -18,6 +20,7 @@ class Home extends React.Component {
          mahasiswa: {
             nama: '',
             prodi: '',
+            prodi_id: '',
             kelas: '',
             npm: ''
          }
@@ -29,13 +32,7 @@ class Home extends React.Component {
 
       if (npm !== '' && npm.length === 10) {
          this.setState({ loading: true }, () => {
-            axios.post('https://data.staner.id/api20/mahasiswa', { npm: npm }, {
-               headers: {
-                  'Access-Control-Allow-Origin': '*',
-                  'Content-Type': 'application/x-www-form-urlencoded',
-                  'access_token': 'stanerid'
-               }
-             })
+            axios.get('https://data.staner.id/api20/mahasiswa?access_token=stanerid&npm=' + npm)
                .then(res => {
                   if (res.data.status === true) {
                      let mahasiswa = res.data.data[0]
@@ -54,6 +51,7 @@ class Home extends React.Component {
                         indicator: 'Mahasiswa tidak ditemukan.',
                         loading: false
                   })
+                  console.clear()
                   this.setNullState()
                })
          })
@@ -68,6 +66,9 @@ class Home extends React.Component {
    render() {
       const loading = this.state.loading
 
+      // console.log(matkul);
+      // console.log(this.state.mahasiswa.prodi_id);
+
       return (
       <Fragment>
          <Helmet>
@@ -76,7 +77,7 @@ class Home extends React.Component {
          <NavigationBar />
          <div id="section" className="container">
             <div className="row justify-content-center">
-               <div className="card shadow-sm">
+               <div className="card border-0">
                   <div className="card-body">
                      <div className="row">
                            <div className="col-md-6 mb-4">
