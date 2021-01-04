@@ -14,7 +14,8 @@ class Home extends React.Component {
       loading: false,
       indicator: 'Masukkan NPM.',
       mahasiswa: [],
-      dataBarcode: 'not found'
+      dataBarcode: true,
+      showBarcode: false,
    }
 
    setNullState = () => {
@@ -27,6 +28,19 @@ class Home extends React.Component {
             npm: ''
          }
       })
+   }
+
+   handleScanBarcode = (e) => {
+      let showBarcode = this.state.showBarcode
+      if (showBarcode === false) {
+         this.setState({ showBarcode: true }, () => {
+            console.log('siap dimulai')
+         })
+      } else {
+         this.setState({
+            showBarcode: false
+         })
+      }
    }
 
    handleNpmChange = (e) => {
@@ -67,8 +81,6 @@ class Home extends React.Component {
    }
 
    render() {
-      const loading = this.state.loading
-
       return (
       <Fragment>
          <Helmet>
@@ -76,40 +88,43 @@ class Home extends React.Component {
          </Helmet>
          <NavigationBar />
          <div id="section" className="container">
-            <BarcodeScannerComponent
-               width={500}
-               height={500}
-               onUpdate={(err, result) => {
-                  if (result) {
-                     this.setState({
-                        dataBarcode: result.text
-                     })
-                  }
-                  else {
-                     this.setState({
-                        dataBarcode: 'not found. try again.'
-                     })
-                  }
-               }}
-               />
-            <p>{this.state.dataBarcode}</p>
             <div className="row justify-content-center">
                <div className="card border-0">
                   <div className="card-body">
                      <div className="row">
                            <div className="col-md-6 mb-4">
                               <div className="form-group">
-                              <small className="font-weight-bold">Masukkan NPM</small>
-                              <input type="number" placeholder="No. Pokok Mahasiswa" className="form-control" onChange={this.handleNpmChange} />
+                                 <small className="font-weight-bold">Masukkan NPM</small>
+                                 <div className="input-group mb-3">
+                                    <input type="number" placeholder={(this.state.showBarcode ? (this.state.dataBarcode === false) ? 'scan failed. try again.' : 'scanning' : 'No. Pokok Mahasiswa')} className="form-control" onChange={this.handleNpmChange} />
+                                    <button className="btn btn-primary" onClick={this.handleScanBarcode}>{(this.state.showBarcode ? 'TUTUP!' : 'SCAN!')}</button>
+                                 </div>
                               </div>
-                           
+                              {this.state.showBarcode &&
+                                 <BarcodeScannerComponent
+                                    width={200}
+                                    height={200}
+                                    onUpdate={(err, result) => {
+                                       if (result) {
+                                          this.setState({
+                                             dataBarcode: result.text
+                                          })
+                                       }
+                                       else {
+                                          this.setState({
+                                             dataBarcode: false
+                                          })
+                                       }
+                                    }}
+                                    />
+                              }
                               <div className="form-group text-center mt-4 mb-0">
                                  <img src={user} height="72" width="72" alt={this.state.mahasiswa.nama} />
                               </div>
                               <div className="form-group mt-0 mb-0 text-center">
-                                 <span className="font-weight-bolder">{ this.state.mahasiswa.nama || (loading ? 'Loading...' : this.state.indicator) }</span>
+                                 <span className="font-weight-bolder">{ this.state.mahasiswa.nama || (this.state.loading ? 'Loading...' : this.state.indicator) }</span>
                               </div>
-                              {loading &&
+                              {this.state.loading &&
                                 <center><Loader type="ThreeDots" color="#2BAD60" height="32" /></center>
                               }
                               <div className="form-group mt-0 mb-0 text-center">
