@@ -95,7 +95,7 @@ class Home extends React.Component {
                                  <small className="font-weight-bold">Masukkan NPM</small>
                                  <div className="input-group mb-3">
                                     <input type="number" placeholder={(this.state.showBarcode ? this.state.statusBarcode : 'No. Pokok Mahasiswa')} className="form-control" onChange={this.handleNpmChange} disabled={(this.state.disabled)? "disabled" : ""}/>
-                                    <button className="btn btn-primary" onClick={this.handleScanBarcode}>{(this.state.showBarcode ? 'TUTUP!' : 'SCAN!')}</button>
+                                    <button className="btn btn-primary" onClick={this.handleScanBarcode}>{(this.state.showBarcode ? 'TUTUP!' : 'BUKA SCAN!')}</button>
                                  </div>
                               </div>
                               {this.state.showBarcode &&
