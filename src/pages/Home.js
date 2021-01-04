@@ -14,7 +14,7 @@ class Home extends React.Component {
       loading: false,
       indicator: 'Masukkan NPM.',
       mahasiswa: [],
-      statusBarcode: 'scanning...',
+      statusBarcode: 'mengaktifkan scan...',
       showBarcode: false,
    }
 
@@ -52,7 +52,7 @@ class Home extends React.Component {
                      this.setState({
                         loading: false,
                         mahasiswa: mahasiswa,
-                        statusBarcode: 'scan success',
+                        statusBarcode: 'scan sukses!',
                         showBarcode: false
                      })
                      // console.log(this.state.mahasiswa.prodi_id)
@@ -110,33 +110,38 @@ class Home extends React.Component {
                                           })
                                        } else {
                                           this.setState({
-                                             statusBarcode: 'scan failed. rescaning...'
+                                             statusBarcode: 'scan gagal. mengulangi...'
                                           })
                                        }
                                     }}
                                     />
                                     </center>
                               }
+                              {this.state.loading &&
+                              <center>
+                                 <span className="font-weight-bolder">Loading...</span>
+                                 <Loader type="ThreeDots" color="#2BAD60" height="32" />
+                              </center>
+                              }
                               {!this.state.loading &&
+                                 <Fragment>
                                  <div className="form-group text-center mt-4 mb-0">
                                     <img src={user} height="72" width="72" alt={this.state.mahasiswa.nama} />
                                  </div>
+                                 <div className="form-group mt-0 mb-0 text-center">
+                                    <span className="font-weight-bolder">{this.state.mahasiswa.nama}</span>
+                                 </div>
+                                 <div className="form-group mt-0 mb-0 text-center">
+                                       <span>{this.state.mahasiswa.prodi}</span>
+                                 </div>
+                                 <div className="form-group mt-0 mb-0 text-center">
+                                       <span>{this.state.mahasiswa.npm}</span>
+                                 </div>
+                                 <div className="form-group mt-0 text-center">
+                                       <span>{this.state.mahasiswa.kelas}</span>
+                                 </div>
+                                 </Fragment>
                               }
-                              <div className="form-group mt-0 mb-0 text-center">
-                                 <span className="font-weight-bolder">{ this.state.mahasiswa.nama || (this.state.loading ? 'Loading...' : this.state.indicator) }</span>
-                              </div>
-                              {this.state.loading &&
-                                <center><Loader type="ThreeDots" color="#2BAD60" height="32" /></center>
-                              }
-                              <div className="form-group mt-0 mb-0 text-center">
-                                    <span>{this.state.mahasiswa.prodi}</span>
-                              </div>
-                              <div className="form-group mt-0 mb-0 text-center">
-                                    <span>{this.state.mahasiswa.npm}</span>
-                              </div>
-                              <div className="form-group mt-0 text-center">
-                                    <span>{this.state.mahasiswa.kelas}</span>
-                              </div>
                         </div>
                         <div className="col-md-6">
                            <div className="form-group">
