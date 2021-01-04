@@ -18,7 +18,7 @@ class Home extends React.Component {
       showBarcode: false,
    }
 
-   setNullMahasiswaState = () => {
+   setNullState = () => {
       this.setState({
          mahasiswa: {
             nama: '',
@@ -34,7 +34,7 @@ class Home extends React.Component {
       let showBarcode = this.state.showBarcode
       if (showBarcode === false) {
          this.setState({ showBarcode: true }, () => {
-            this.setNullMahasiswaState()
+            this.setNullState()
          })
       } else {
          this.setState({
@@ -53,14 +53,14 @@ class Home extends React.Component {
                      this.setState({
                         loading: false,
                         mahasiswa: mahasiswa,
-                        dataBarcode: 'scanning...'
+                        dataBarcode: 'scan berhasil'
                      })
                      // console.log(this.state.mahasiswa.prodi_id)
                   } else {
                      this.setState({
                         loading: false
                      })
-                     this.setNullMahasiswaState()
+                     this.setNullState()
                   }
                }).catch(err => {
                   this.setState({
@@ -68,14 +68,14 @@ class Home extends React.Component {
                         loading: false
                   })
                   console.clear()
-                  this.setNullMahasiswaState()
+                  this.setNullState()
                })
          })
       } else {
          this.setState({
             indicator: 'NPM tidak valid.'
          })
-         this.setNullMahasiswaState()
+         this.setNullState()
       }
    }
 
@@ -100,7 +100,7 @@ class Home extends React.Component {
                               <div className="form-group">
                                  <small className="font-weight-bold">Masukkan NPM</small>
                                  <div className="input-group mb-3">
-                                    <input type="number" placeholder={(this.state.showBarcode) ? (this.state.dataBarcode) ? this.state.dataBarcode : 'scan failed. try again.' : 'No. Pokok Mahasiswa'} className="form-control" onChange={this.handleNpmChange} />
+                                    <input type="number" placeholder={(this.state.showBarcode) ? (this.state.dataBarcode) ? this.state.dataBarcode : 'scanning...' : 'No. Pokok Mahasiswa'} className="form-control" onChange={this.handleNpmChange} />
                                     <button className="btn btn-primary" onClick={this.handleScanBarcode}>{(this.state.showBarcode ? 'TUTUP!' : 'SCAN!')}</button>
                                  </div>
                               </div>
@@ -109,12 +109,12 @@ class Home extends React.Component {
                                  <BarcodeScannerComponent
                                     width={300}
                                     height={300}
-                                    onUpdate={(err, result) => {
-                                       if (result) {
+                                    onUpdate={(err, res) => {
+                                       if (res) {
                                           this.setState({
-                                             dataBarcode: result.text
+                                             dataBarcode: res.text
                                           })
-                                          this.getDataMahasiswa(result.text)
+                                          this.getDataMahasiswa(res.text)
                                        }
                                        else {
                                           this.setState({
