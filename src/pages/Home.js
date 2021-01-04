@@ -14,7 +14,7 @@ class Home extends React.Component {
       loading: false,
       indicator: 'Masukkan NPM.',
       mahasiswa: [],
-      dataBarcode: true,
+      dataBarcode: 'scanning...',
       showBarcode: false,
    }
 
@@ -45,16 +45,18 @@ class Home extends React.Component {
 
    getDataMahasiswa = (npm) => {
       if (npm !== '' && npm.length === 10) {
-         this.setState({ loading: true }, () => {
+         this.setState({ loading: true, dataBarcode: 'processing...'}, () => {
             axios.get('https://data.staner.id/api20/mahasiswa?access_token=stanerid&npm=' + npm)
                .then(res => {
                   if (res.data.status === true) {
                      let mahasiswa = res.data.data[0]
                      this.setState({
                         loading: false,
-                        mahasiswa: mahasiswa
+                        mahasiswa: mahasiswa,
+                        showBarcode: false,
+                        dataBarcode: 'scanning...'
                      })
-                     console.log(this.state.mahasiswa.prodi_id)
+                     // console.log(this.state.mahasiswa.prodi_id)
                   } else {
                      this.setState({
                         loading: false
@@ -99,7 +101,7 @@ class Home extends React.Component {
                               <div className="form-group">
                                  <small className="font-weight-bold">Masukkan NPM</small>
                                  <div className="input-group mb-3">
-                                    <input type="number" placeholder={(this.state.showBarcode ? (this.state.dataBarcode === false) ? 'scan failed. try again.' : 'scanning' : 'No. Pokok Mahasiswa')} className="form-control" onChange={this.handleNpmChange} />
+                                    <input type="number" placeholder={(this.state.showBarcode) ? (this.state.dataBarcode) ? this.state.dataBarcode : 'scan failed. try again.' : 'No. Pokok Mahasiswa'} className="form-control" onChange={this.handleNpmChange} />
                                     <button className="btn btn-primary" onClick={this.handleScanBarcode}>{(this.state.showBarcode ? 'TUTUP!' : 'SCAN!')}</button>
                                  </div>
                               </div>
