@@ -48,7 +48,6 @@ class Home extends React.Component {
          this.setState({ loading: true, statusBarcode: 'loading...'}, () => {
             axios.get('https://data.staner.id/api20/mahasiswa?access_token=stanerid&npm=' + npm)
                .then(res => {
-                  if (res.data.status === true) {
                      let mahasiswa = res.data.data[0]
                      this.setState({
                         loading: false,
@@ -57,12 +56,6 @@ class Home extends React.Component {
                         showBarcode: false
                      })
                      // console.log(this.state.mahasiswa.prodi_id)
-                  } else {
-                     this.setState({
-                        loading: false
-                     })
-                     this.setNullState()
-                  }
                }).catch(err => {
                   this.setState({
                         indicator: 'Mahasiswa tidak ditemukan.',
@@ -112,7 +105,9 @@ class Home extends React.Component {
                                     height={300}
                                     onUpdate={(err, res) => {
                                        if (res) {
-                                          this.getDataMahasiswa(res.text)
+                                          this.setState({ statusBarcode: res.text }, () => {
+                                             this.getDataMahasiswa(res.text)
+                                          })
                                        }
                                        else {
                                           this.setState({
