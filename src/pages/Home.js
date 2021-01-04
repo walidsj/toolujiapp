@@ -117,26 +117,34 @@ class Home extends React.Component {
                                     />
                                     </center>
                               }
+                              
+                              {this.state.loading &&
+                                 <Fragment>
+                                 <div className="form-group mt-0 mb-0 text-center">
+                                    <span className="font-weight-bolder">Loading...</span>
+                                 </div>
+                                <center><Loader type="ThreeDots" color="#2BAD60" height="32" /></center>
+                                 </Fragment>
+                              }
                               {!this.state.loading &&
+                                 <Fragment>
+                                 <div className="form-group mt-0 mb-0 text-center">
+                                    <span className="font-weight-bolder">{ this.state.mahasiswa.nama || this.state.indicator }</span>
+                                 </div>
                                  <div className="form-group text-center mt-4 mb-0">
                                     <img src={user} height="72" width="72" alt={this.state.mahasiswa.nama} />
                                  </div>
-                              }
-                              <div className="form-group mt-0 mb-0 text-center">
-                                 <span className="font-weight-bolder">{ this.state.mahasiswa.nama || (this.state.loading ? 'Loading...' : this.state.indicator) }</span>
-                              </div>
-                              {this.state.loading &&
-                                <center><Loader type="ThreeDots" color="#2BAD60" height="32" /></center>
-                              }
-                              <div className="form-group mt-0 mb-0 text-center">
+                                 <div className="form-group mt-0 mb-0 text-center">
                                     <span>{this.state.mahasiswa.prodi}</span>
-                              </div>
-                              <div className="form-group mt-0 mb-0 text-center">
-                                    <span>{this.state.mahasiswa.npm}</span>
-                              </div>
-                              <div className="form-group mt-0 text-center">
-                                    <span>{this.state.mahasiswa.kelas}</span>
-                              </div>
+                                 </div>
+                                 <div className="form-group mt-0 mb-0 text-center">
+                                       <span>{this.state.mahasiswa.npm}</span>
+                                 </div>
+                                 <div className="form-group mt-0 text-center">
+                                       <span>{this.state.mahasiswa.kelas}</span>
+                                 </div>
+                                 </Fragment>
+                              }
                         </div>
                         <div className="col-md-6">
                            <div className="form-group">
