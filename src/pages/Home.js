@@ -128,11 +128,11 @@ class Home extends React.Component {
                               }
                               {!this.state.loading &&
                                  <Fragment>
-                                 <div className="form-group mt-0 mb-0 text-center">
-                                    <span className="font-weight-bolder">{ this.state.mahasiswa.nama || this.state.indicator }</span>
-                                 </div>
                                  <div className="form-group text-center mt-4 mb-0">
                                     <img src={user} height="72" width="72" alt={this.state.mahasiswa.nama} />
+                                 </div>
+                                 <div className="form-group mt-0 mb-0 text-center">
+                                    <span className="font-weight-bolder">{ this.state.mahasiswa.nama || this.state.indicator }</span>
                                  </div>
                                  <div className="form-group mt-0 mb-0 text-center">
                                     <span>{this.state.mahasiswa.prodi}</span>
