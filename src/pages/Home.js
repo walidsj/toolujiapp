@@ -4,8 +4,8 @@ import NavigationBar from '../components/NavigationBar'
 import axios from 'axios'
 import user from '../resources/user.png'
 import Loader from 'react-loader-spinner'
-import matkul from '../resources/matkul.json'
-import prodi from '../resources/prodi.json'
+// import matkul from '../resources/matkul.json'
+// import prodi from '../resources/prodi.json'
 
 class Home extends React.Component {
 
