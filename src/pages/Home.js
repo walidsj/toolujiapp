@@ -40,6 +40,7 @@ class Home extends React.Component {
                         loading: false,
                         mahasiswa: mahasiswa
                      })
+                     console.log(this.state.mahasiswa.prodi_id)
                   } else {
                      this.setState({
                         loading: false
@@ -65,9 +66,6 @@ class Home extends React.Component {
 
    render() {
       const loading = this.state.loading
-
-      // console.log(matkul);
-      // console.log(this.state.mahasiswa.prodi_id);
 
       return (
       <Fragment>
