@@ -127,7 +127,7 @@ class Home extends React.Component {
 
    handleSelectMatkulChange = (e) => {
       let idMatkul = e.target.value
-      let matkulSelected = this.state.matkuls.filter(matkul => matkul.id == idMatkul)[0]
+      let matkulSelected = this.state.matkuls.filter(matkul => Number(matkul.id) === Number(idMatkul))[0]
       this.setState({
          matkulSelected: matkulSelected
       }, () => {
