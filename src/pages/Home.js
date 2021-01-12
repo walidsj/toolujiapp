@@ -5,8 +5,6 @@ import BarcodeScannerComponent from 'react-webcam-barcode-scanner'
 import axios from 'axios'
 import user from '../resources/user.png'
 import Loader from 'react-loader-spinner'
-// import matkul from '../resources/matkul.json'
-// import prodi from '../resources/prodi.json'
 
 class Home extends React.Component {
 
@@ -21,10 +19,11 @@ class Home extends React.Component {
    setNullState = () => {
       this.setState({
          mahasiswa: {
-            nama: '',
-            prodi: '',
-            prodi_id: '',
-            kelas: '',
+            name: '',
+            nameProdi: '',
+            idProdi: '',
+            class: '',
+            yearGeneration: '',
             npm: ''
          }
       })
@@ -46,22 +45,31 @@ class Home extends React.Component {
    getDataMahasiswa = (npm) => {
       if (npm !== '' && npm.length === 10) {
          this.setState({ loading: true, statusBarcode: npm + ' mencari mahasiswa...' }, () => {
-            axios.get('https://data.staner.id/api20/mahasiswa?access_token=stanerid&npm=' + npm)
-               .then(res => {
-                     let mahasiswa = res.data.data[0]
+               axios({
+                  method: 'get',
+                  url: 'https://api-stan.sobatkode.com/api/data/mahasiswa/search-matkul',
+                  headers: {
+                     Authorization: 'Bearer '.concat('sUKi2opTK52ssOFPxzbWqiU2uMIjAMmRZD8NfcvknIaGgmTJfJ1IT7fzk3zX')
+                  },
+                  params: {
+                     npm: npm
+                  }
+               }).then(res => {
+                     let mahasiswa = res.data.data.mahasiswa
                      this.setState({
                         loading: false,
                         mahasiswa: mahasiswa,
                         statusBarcode: 'scan success',
                         showBarcode: false
                      })
-                     // console.log(this.state.mahasiswa.prodi_id)
+                     console.log(res.data.data.mahasiswa)
                }).catch(err => {
                   this.setState({
                         indicator: 'Mahasiswa tidak ditemukan.',
                         loading: false
                   })
-                  console.clear()
+                  // console.clear()
+                  console.log(err)
                   this.setNullState()
                })
          })
@@ -129,19 +137,19 @@ class Home extends React.Component {
                               {!this.state.loading &&
                                  <Fragment>
                                  <div className="form-group text-center mt-4 mb-0">
-                                    <img src={user} height="72" width="72" alt={this.state.mahasiswa.nama} />
+                                    <img src={user} height="72" width="72" alt={this.state.mahasiswa.name} />
                                  </div>
                                  <div className="form-group mt-0 mb-0 text-center">
-                                    <span className="font-weight-bolder">{ this.state.mahasiswa.nama || this.state.indicator }</span>
+                                    <span className="font-weight-bolder">{ this.state.mahasiswa.name || this.state.indicator }</span>
                                  </div>
                                  <div className="form-group mt-0 mb-0 text-center">
-                                    <span>{this.state.mahasiswa.prodi}</span>
+                                    <span>{this.state.mahasiswa.nameProdi} {this.state.mahasiswa.yearGeneration}</span>
                                  </div>
                                  <div className="form-group mt-0 mb-0 text-center">
                                        <span>{this.state.mahasiswa.npm}</span>
                                  </div>
                                  <div className="form-group mt-0 text-center">
-                                       <span>{this.state.mahasiswa.kelas}</span>
+                                       <span>{this.state.mahasiswa.class}</span>
                                  </div>
                                  </Fragment>
                               }
