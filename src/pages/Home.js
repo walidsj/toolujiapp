@@ -2,8 +2,10 @@ import React, { Fragment } from 'react'
 import { Helmet } from 'react-helmet'
 import NavigationBar from '../components/NavigationBar'
 import BarcodeScannerComponent from 'react-webcam-barcode-scanner'
+import Notifications, {notify} from 'react-notify-toast'
 import axios from 'axios'
-import user from '../resources/user.png'
+import woman from '../resources/woman.png'
+import man from '../resources/man.png'
 import Loader from 'react-loader-spinner'
 
 class Home extends React.Component {
@@ -11,28 +13,44 @@ class Home extends React.Component {
    state = {
       loading: false,
       indicator: 'Masukkan NPM.',
-      mahasiswa: [],
+      npm: '',
+      mahasiswa: '',
+      matkuls: [],
+      matkulSelected: '',
+      numberMahasiswa: '',
+      formatName: '',
       statusBarcode: 'scanning...',
       showBarcode: false,
    }
 
+   handleFormatName = () => {
+      if (this.state.mahasiswa && this.state.matkulSelected && this.state.numberMahasiswa) {
+         this.setState({
+            formatName: 'LJU_' + this.state.matkulSelected.sessionExam + '_' + this.state.mahasiswa.codeProdi + '_' + this.state.mahasiswa.classSemester + '_' + this.state.matkulSelected.code + '_'+this.state.numberMahasiswa+'_' + this.state.mahasiswa.name + '_' + this.state.mahasiswa.npm
+         })
+      } else {
+         this.setState({
+            formatName: ''
+         })
+      }
+   }
+
    setNullState = () => {
       this.setState({
-         mahasiswa: {
-            name: '',
-            nameProdi: '',
-            idProdi: '',
-            class: '',
-            yearGeneration: '',
-            npm: ''
-         }
+         npm: '',
+         mahasiswa: '',
+         matkuls: [],
+         matkulSelected: '',
+         numberMahasiswa: ''
       })
    }
 
    handleScanBarcode = (e) => {
       let showBarcode = this.state.showBarcode
       if (showBarcode === false) {
-         this.setState({ showBarcode: true }, () => {
+         this.setState({
+            showBarcode: true
+         }, () => {
             this.setNullState()
          })
       } else {
@@ -42,9 +60,9 @@ class Home extends React.Component {
       }
    }
 
-   getDataMahasiswa = (npm) => {
-      if (npm !== '' && npm.length === 10) {
-         this.setState({ loading: true, statusBarcode: npm + ' mencari mahasiswa...' }, () => {
+   getDataMahasiswa = () => {
+      if (this.state.npm !== '' && this.state.npm.length === 10) {
+         this.setState({ loading: true, statusBarcode: this.state.npm + ' mencari mahasiswa...' }, () => {
                axios({
                   method: 'get',
                   url: 'https://api-stan.sobatkode.com/api/data/mahasiswa/search-matkul',
@@ -52,39 +70,77 @@ class Home extends React.Component {
                      Authorization: 'Bearer '.concat('sUKi2opTK52ssOFPxzbWqiU2uMIjAMmRZD8NfcvknIaGgmTJfJ1IT7fzk3zX')
                   },
                   params: {
-                     npm: npm
+                     npm: this.state.npm
                   }
                }).then(res => {
                      let mahasiswa = res.data.data.mahasiswa
+                     let matkuls = res.data.data.matkuls
                      this.setState({
                         loading: false,
-                        mahasiswa: mahasiswa,
+                        mahasiswa: Object.assign(this.state.mahasiswa, {
+                           classSemester: mahasiswa.numberSemester + '-' + mahasiswa.class
+                           },
+                           mahasiswa),
+                        matkuls: matkuls,
                         statusBarcode: 'scan success',
                         showBarcode: false
                      })
-                     console.log(res.data.data.mahasiswa)
+                     // this.handleFormatName()
+                     // console.log(res.data.data.matkuls)
+                     // console.log(this.state.matkuls)
                }).catch(err => {
                   this.setState({
                         indicator: 'Mahasiswa tidak ditemukan.',
                         loading: false
+                  }, () => {
+                     this.setNullState()
                   })
-                  // console.clear()
-                  console.log(err)
-                  this.setNullState()
+                  // console.log(err)
                })
          })
       } else {
          this.setState({
             indicator: 'NPM tidak valid.'
+         }, () => {
+            this.setNullState()
          })
-         this.setNullState()
       }
    }
 
    handleNpmChange = (e) => {
       let npm = e.target.value
-      this.getDataMahasiswa(npm)
+      this.setState({
+         npm: npm
+      }, () => {
+        this.getDataMahasiswa()
+      })
    }
+
+   handleAbsenChange = (e) => {
+      let absen = e.target.value
+      this.setState({
+            numberMahasiswa: absen
+      }, () => {
+         this.handleFormatName()
+      })
+   }
+
+   handleSelectMatkulChange = (e) => {
+      let idMatkul = e.target.value
+      let matkulSelected = this.state.matkuls.filter(matkul => matkul.id == idMatkul)[0]
+      this.setState({
+         matkulSelected: matkulSelected
+      }, () => {
+         this.handleFormatName()
+      })
+   }
+
+   copyToClipboard = () => {
+    const el = this.textArea
+    el.select()
+    document.execCommand("copy")
+    notify.show('Berhasil disalin! Cek lagi ya sebelum dikumpul.', 'success')
+  };
 
    render() {
       return (
@@ -92,7 +148,8 @@ class Home extends React.Component {
          <Helmet>
             <title>Tool Ujian</title>
          </Helmet>
-         <NavigationBar />
+            <NavigationBar />
+            <Notifications />
          <div id="section" className="container">
             <div className="row justify-content-center">
                <div className="card border-0">
@@ -101,7 +158,7 @@ class Home extends React.Component {
                            <div className="col-md-6 mb-4">
                               <div className="form-group">
                                  <small className="font-weight-bold">Masukkan NPM</small>
-                                 <div className="input-group mb-3">
+                                 <div className="input-group mb-4">
                                     <input type="number" placeholder={(this.state.showBarcode ? this.state.statusBarcode : 'No. Pokok Mahasiswa')} className="form-control" onChange={this.handleNpmChange} disabled={(this.state.disabled)? "disabled" : ""}/>
                                     <button className="btn btn-primary" onClick={this.handleScanBarcode}>{(this.state.showBarcode ? 'TUTUP!' : 'BUKA SCAN!')}</button>
                                  </div>
@@ -134,44 +191,81 @@ class Home extends React.Component {
                                 <center><Loader type="ThreeDots" color="#2BAD60" height="32" /></center>
                                  </Fragment>
                               }
-                              {!this.state.loading &&
+                              {(this.state.indicator && !this.state.mahasiswa && !this.state.loading) &&
                                  <Fragment>
-                                 <div className="form-group text-center mt-4 mb-0">
-                                    <img src={user} height="72" width="72" alt={this.state.mahasiswa.name} />
-                                 </div>
                                  <div className="form-group mt-0 mb-0 text-center">
-                                    <span className="font-weight-bolder">{ this.state.mahasiswa.name || this.state.indicator }</span>
-                                 </div>
-                                 <div className="form-group mt-0 mb-0 text-center">
-                                    <span>{this.state.mahasiswa.nameProdi} {this.state.mahasiswa.yearGeneration}</span>
-                                 </div>
-                                 <div className="form-group mt-0 mb-0 text-center">
-                                       <span>{this.state.mahasiswa.npm}</span>
-                                 </div>
-                                 <div className="form-group mt-0 text-center">
-                                       <span>{this.state.mahasiswa.class}</span>
+                                    <span className="font-weight-bolder">{this.state.indicator}</span>
                                  </div>
                                  </Fragment>
                               }
+                              {!this.state.loading &&
+                                 <table class="table-borderless">
+                                    <tr>
+                                       <td width="1%">
+                                          {this.state.mahasiswa.gender === 'Perempuan' &&
+                                             <Fragment>
+                                             <div className="form-group text-center">
+                                                <img src={woman} height="72" width="72" alt={this.state.mahasiswa.name} />
+                                             </div>
+                                             </Fragment>
+                                          }
+                                          {this.state.mahasiswa.gender === 'Laki-laki' &&
+                                             <Fragment>
+                                             <div className="form-group text-center">
+                                                <img src={man} height="72" width="72" alt={this.state.mahasiswa.name} />
+                                             </div>
+                                             </Fragment>
+                                          }
+                                       </td>
+                                       <td>
+                                          <div className="form-group mt-0 mb-0 pl-2 py-0 pr-0">
+                                             <span className="font-weight-bolder">{ this.state.mahasiswa.name }</span>
+                                          </div>
+                                          <div className="form-group mt-0 mb-0 pl-2 py-0 pr-0">
+                                             <span>{this.state.mahasiswa.nameProdi} {this.state.mahasiswa.yearGeneration}</span>
+                                          </div>
+                                          <div className="form-group mt-0 mb-0 pl-2 py-0 pr-0">
+                                                <span>{this.state.mahasiswa.npm}</span>
+                                          </div>
+                                          <div className="form-group mt-0 mb-0 pl-2 py-0 pr-0">
+                                                <span>{this.state.mahasiswa.classSemester}</span>
+                                          </div>
+                                       </td>
+                                    </tr>
+                                 </table>
+                              }
                         </div>
-                        <div className="col-md-6">
+                           <div className="col-md-6">
+                              <div className="form-group">
+                                 <small className="font-weight-bold">No. Absen</small>
+                                 <input type="number" placeholder="No. Absen" className="form-control" onChange={this.handleAbsenChange} disabled={!this.state.mahasiswa}/>
+                           </div>
                            <div className="form-group">
                               <small className="font-weight-bold">Mata Kuliah</small>
-                              <select disabled="disabled" className="form-control">
-                                 <option value="">Pilih Mata Kuliah</option>
+                              <select className="form-control" disabled={!this.state.mahasiswa} onChange={this.handleSelectMatkulChange}>
+                                    <option value="">Pilih Mata Kuliah</option>
+                                    {this.state.matkuls.map((matkul) => 
+                                       <option key={matkul.id} value={matkul.id}>{matkul.name}</option>
+                                    )}
                               </select>
                            </div>
                            <div className="form-group">
-                              <small className="font-weight-bold">Sesi Ujian</small>
-                              <input type="number" placeholder="09" className="form-control" />
+                                    {!this.state.formatName &&
+                                       <div id="hasil" role="alert" className="alert alert-warning font-weight-bolder">
+                                          Lengkapi dulu data ujian dengan benar.
+                                       </div>
+                                    }
+                                    {this.state.formatName &&
+                                       <Fragment>
+                                          <textarea className="form-control alert alert-warning font-weight-bolder d-block overflow-hidden"
+                                             ref={(textarea) => this.textArea = textarea}
+                                             value={this.state.formatName}
+                                          />
+                                       </Fragment>
+                                    }
                            </div>
                            <div className="form-group">
-                              <div id="hasil" role="alert" className="alert alert-warning font-weight-bolder">
-                                 Lengkapi dulu data ujian dengan benar.
-                        </div>
-                           </div>
-                           <div className="form-group">
-                              <button disabled="disabled" className="btn btn-success btn-block btn-lg"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="bi bi-stickies-fill mr-2"><path fillRule="evenodd" d="M0 1.5A1.5 1.5 0 0 1 1.5 0H13a1 1 0 0 1 1 1H1.5a.5.5 0 0 0-.5.5V14a1 1 0 0 1-1-1V1.5z"></path> <path fillRule="evenodd" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v11A1.5 1.5 0 0 0 3.5 16h6.086a1.5 1.5 0 0 0 1.06-.44l4.915-4.914A1.5 1.5 0 0 0 16 9.586V3.5A1.5 1.5 0 0 0 14.5 2h-11zm6 8.5v4.396c0 .223.27.335.427.177l5.146-5.146a.25.25 0 0 0-.177-.427H10.5a1 1 0 0 0-1 1z"></path></svg>Copy
+                              <button onClick={this.copyToClipboard} className="btn btn-success btn-block btn-lg"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="bi bi-stickies-fill mr-2"><path fillRule="evenodd" d="M0 1.5A1.5 1.5 0 0 1 1.5 0H13a1 1 0 0 1 1 1H1.5a.5.5 0 0 0-.5.5V14a1 1 0 0 1-1-1V1.5z"></path> <path fillRule="evenodd" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v11A1.5 1.5 0 0 0 3.5 16h6.086a1.5 1.5 0 0 0 1.06-.44l4.915-4.914A1.5 1.5 0 0 0 16 9.586V3.5A1.5 1.5 0 0 0 14.5 2h-11zm6 8.5v4.396c0 .223.27.335.427.177l5.146-5.146a.25.25 0 0 0-.177-.427H10.5a1 1 0 0 0-1 1z"></path></svg>Copy
                               Penamaan
                               File
                         </button>
@@ -181,7 +275,7 @@ class Home extends React.Component {
                   </div>
                </div>
             </div>
-         </div>
+            </div>
       </Fragment>
    )   
 }
