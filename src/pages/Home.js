@@ -251,7 +251,7 @@ class Home extends React.Component {
                                     }
                                     {this.state.formatName &&
                                        <Fragment>
-                                          <textarea className="form-control alert alert-warning font-weight-bolder d-block overflow-hidden" rows="4"
+                                          <textarea className="form-control alert alert-warning font-weight-bolder d-block overflow-hidden" rows="3"
                                              ref={(textarea) => this.textArea = textarea}
                                              value={this.state.formatName}
                                           />
