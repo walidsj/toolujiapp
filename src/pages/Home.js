@@ -164,6 +164,7 @@ class Home extends React.Component {
                                           this.setState({
                                              statusBarcode: res.text,
                                              loading: true,
+                                             showBarcode: false,
                                              npm: res.text
                                           }, () => {
                                              this.getDataMahasiswa()
