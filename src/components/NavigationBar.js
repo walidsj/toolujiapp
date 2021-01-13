@@ -12,8 +12,6 @@ const NavigationBar = () => {
             </NavLink>
          <nav className="my-2 my-md-0 mr-md-3">
            <NavLink to="/" exact className="px-2 mx-1 btn btn-sm btn-outline-primary">Beranda</NavLink>
-           {/* <NavLink to="/about" className="p-2 text-dark">Jadwal Ujian</NavLink> */}
-           {/* <NavLink to="/donation" className="p-2 text-dark">Donasi</NavLink> */}
            <NavLink to="/about" className="px-2 mx-1 btn btn-sm btn-outline-success">Lapor Masalah</NavLink>
            <a href="https://walidsj.github.io/toolujian" className="px-2 mx-1 btn btn-sm btn-outline-warning">Versi Lama</a>
          </nav>
