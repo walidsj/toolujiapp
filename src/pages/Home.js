@@ -81,11 +81,14 @@ class Home extends React.Component {
                            classSemester: mahasiswa.numberSemester + '-' + mahasiswa.class
                            },
                            mahasiswa),
+                        numberMahasiswa: mahasiswa.numberAbsen,
                         matkuls: matkuls,
                         statusBarcode: 'scan success',
                         showBarcode: false
+                     }, () => {
+                        this.handleFormatName()
                      })
-                     // this.handleFormatName()
+                     // 
                      // console.log(res.data.data.matkuls)
                      // console.log(this.state.matkuls)
                }).catch(err => {
@@ -198,21 +201,21 @@ class Home extends React.Component {
                                  </div>
                                  </Fragment>
                               }
-                              {!this.state.loading &&
+                              {!this.state.loading && this.state.mahasiswa &&
                                  <table class="table-borderless">
                                     <tr>
                                        <td width="1%">
                                           {this.state.mahasiswa.gender === 'Perempuan' &&
                                              <Fragment>
                                              <div className="form-group text-center">
-                                                <img src={woman} height="72" width="72" alt={this.state.mahasiswa.name} />
+                                                <img src={woman} height="84" width="84" alt={this.state.mahasiswa.name} />
                                              </div>
                                              </Fragment>
                                           }
                                           {this.state.mahasiswa.gender === 'Laki-laki' &&
                                              <Fragment>
                                              <div className="form-group text-center">
-                                                <img src={man} height="72" width="72" alt={this.state.mahasiswa.name} />
+                                                <img src={man} height="84" width="84" alt={this.state.mahasiswa.name} />
                                              </div>
                                              </Fragment>
                                           }
@@ -228,18 +231,20 @@ class Home extends React.Component {
                                                 <span>{this.state.mahasiswa.npm}</span>
                                           </div>
                                           <div className="form-group mt-0 mb-0 pl-2 py-0 pr-0">
-                                                <span>{this.state.mahasiswa.classSemester}</span>
+                                                <span>{this.state.mahasiswa.classSemester} ({this.state.numberMahasiswa})</span>
                                           </div>
                                        </td>
                                     </tr>
                                  </table>
                               }
-                        </div>
+                           </div>
                            <div className="col-md-6">
+                           {Number(this.state.mahasiswa.numberAbsen) === 99 &&
                               <div className="form-group">
                                  <small className="font-weight-bold">No. Absen</small>
                                  <input type="number" placeholder="No. Absen" className="form-control" onChange={this.handleAbsenChange} disabled={!this.state.mahasiswa}/>
                            </div>
+                           }
                            <div className="form-group">
                               <small className="font-weight-bold">Mata Kuliah</small>
                               <select className="form-control" disabled={!this.state.mahasiswa} onChange={this.handleSelectMatkulChange}>
@@ -257,7 +262,7 @@ class Home extends React.Component {
                                     }
                                     {this.state.formatName &&
                                        <Fragment>
-                                          <textarea className="form-control alert alert-warning font-weight-bolder d-block overflow-hidden"
+                                          <textarea className="form-control alert alert-warning font-weight-bolder d-block overflow-hidden" rows="4"
                                              ref={(textarea) => this.textArea = textarea}
                                              value={this.state.formatName}
                                           />
