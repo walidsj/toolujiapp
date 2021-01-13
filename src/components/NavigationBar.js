@@ -1,14 +1,14 @@
 import React, { Fragment } from 'react'
 import { NavLink } from 'react-router-dom'
-import logo from '../resources/apel.png'
+import logo from '../resources/apel-cute.png'
 
 const NavigationBar = () => {
    return (
       <Fragment>
        <div className="d-flex flex-column flex-md-row align-items-center p-3 px-md-4 mb-4 bg-white border-bottom shadow-sm">
             <NavLink to="/" exact className="navbar-brand mr-0 mr-md-auto text-center">
-               <img src={logo} width="30" height="30" alt="" loading="lazy" className="d-inline-block align-top"/>
-               <h5 className="my-0 mr-md-auto font-weight-bold text-dark">TOOL UJIAN</h5>
+               <img src={logo} width="48" height="48" alt="" loading="lazy" className="d-inline-block align-top"/>
+               <h5 className="my-0 mr-md-auto font-weight-bold text-dark">Tool Ujian</h5>
             </NavLink>
          <nav className="my-2 my-md-0 mr-md-3">
            <NavLink to="/" exact className="px-2 mx-1 btn btn-sm btn-outline-primary">Beranda</NavLink>
