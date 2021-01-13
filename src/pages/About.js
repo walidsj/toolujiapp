@@ -17,7 +17,20 @@ const About = () => {
                      <div className="card-body">
                         <div className="form-group">
                            <label className="font-weight-bold">
-                              Laporkan Masalah
+                              Lapor Tim Ujian
+                           </label>
+                           <div className="d-block py-2">
+                             <a href="https://wa.me/6281113207716" className="px-2 ml-0 mr-1 btn btn-sm btn-success" target="_blank" rel="noreferrer">Akuntansi</a>
+                             <a href="https://wa.me/6281113509364" className="px-2 ml-1 btn btn-sm btn-warning" target="_blank" rel="noreferrer">Pajak</a>
+                           </div>
+                           <div className="d-block py-2">
+                             <a href="https://wa.me/6281113509153" className="px-2 ml-0 mr-1 btn btn-sm btn-primary" target="_blank" rel="noreferrer">Bea Cukai</a>
+                             <a href="https://wa.me/6281113509422" className="px-2 ml-1 btn btn-sm btn-danger" target="_blank" rel="noreferrer">Mankeu</a>
+                           </div>
+                        </div>
+                        <div className="form-group">
+                           <label className="font-weight-bold">
+                              Lapor Masalah Tool
                            </label>
                            <div className="d-block py-2">
                              <a href="https://wa.me/6285157626557" className="px-2 ml-0 mr-1 btn btn-sm btn-success" target="_blank" rel="noreferrer">Via WhatsApp</a>
