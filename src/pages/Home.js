@@ -68,7 +68,7 @@ class Home extends React.Component {
                   method: 'get',
                   url: 'https://api-stan.sobatkode.com/api/data/mahasiswa/search-matkul',
                   headers: {
-                     Authorization: 'Bearer '.concat('sUKi2opTK52ssOFPxzbWqiU2uMIjAMmRZD8NfcvknIaGgmTJfJ1IT7fzk3zX')
+                     Authorization: 'Bearer '.concat(process.env.REACT_APP_API_TOKEN)
                   },
                   params: {
                      npm: this.state.npm
