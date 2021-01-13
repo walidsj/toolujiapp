@@ -15,6 +15,7 @@ const NavigationBar = () => {
            {/* <NavLink to="/about" className="p-2 text-dark">Jadwal Ujian</NavLink> */}
            {/* <NavLink to="/donation" className="p-2 text-dark">Donasi</NavLink> */}
            <NavLink to="/about" className="px-2 mx-1 btn btn-sm btn-outline-success">Lapor Masalah</NavLink>
+           <a href="https://walidsj.github.io/toolujian" className="px-2 mx-1 btn btn-sm btn-outline-warning">Versi Lama</a>
          </nav>
 {/*          
          <a href="https://api.whatsapp.com/send?phone=6285157626557&amp;text=halo%2C%20walid!%0A%0A_-weblju_" className="btn btn-sm btn-outline-success">LAPORKAN

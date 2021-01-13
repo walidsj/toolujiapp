@@ -17,16 +17,15 @@ class Home extends React.Component {
       mahasiswa: '',
       matkuls: [],
       matkulSelected: '',
-      numberMahasiswa: '',
       formatName: '',
       statusBarcode: 'scanning...',
       showBarcode: false,
    }
 
    handleFormatName = () => {
-      if (this.state.mahasiswa && this.state.matkulSelected && this.state.numberMahasiswa) {
+      if (this.state.mahasiswa && this.state.matkulSelected) {
          this.setState({
-            formatName: 'LJU_' + this.state.matkulSelected.sessionExam + '_' + this.state.mahasiswa.codeProdi + '_' + this.state.mahasiswa.classSemester + '_' + this.state.matkulSelected.code + '_'+this.state.numberMahasiswa+'_' + this.state.mahasiswa.name + '_' + this.state.mahasiswa.npm
+            formatName: 'LJU_' + this.state.matkulSelected.sessionExam + '_' + this.state.mahasiswa.codeProdi + '_' + this.state.mahasiswa.classSemester + '_' + this.state.matkulSelected.code + '_'+this.state.mahasiswa.numberAbsen+'_' + this.state.mahasiswa.name + '_' + this.state.mahasiswa.npm
          })
       } else {
          this.setState({
@@ -40,8 +39,7 @@ class Home extends React.Component {
          npm: '',
          mahasiswa: '',
          matkuls: [],
-         matkulSelected: '',
-         numberMahasiswa: ''
+         matkulSelected: ''
       })
    }
 
@@ -81,7 +79,6 @@ class Home extends React.Component {
                            classSemester: mahasiswa.numberSemester + '-' + mahasiswa.class
                            },
                            mahasiswa),
-                        numberMahasiswa: mahasiswa.numberAbsen,
                         matkuls: matkuls,
                         statusBarcode: 'scan success',
                         showBarcode: false
@@ -116,15 +113,6 @@ class Home extends React.Component {
          npm: npm
       }, () => {
         this.getDataMahasiswa()
-      })
-   }
-
-   handleAbsenChange = (e) => {
-      let absen = e.target.value
-      this.setState({
-            numberMahasiswa: absen
-      }, () => {
-         this.handleFormatName()
       })
    }
 
@@ -231,7 +219,7 @@ class Home extends React.Component {
                                                 <span>{this.state.mahasiswa.npm}</span>
                                           </div>
                                           <div className="form-group mt-0 mb-0 pl-2 py-0 pr-0">
-                                                <span>{this.state.mahasiswa.classSemester} ({this.state.numberMahasiswa})</span>
+                                                <span>{this.state.mahasiswa.classSemester} ({this.state.mahasiswa.numberAbsen})</span>
                                           </div>
                                        </td>
                                     </tr>
@@ -239,12 +227,6 @@ class Home extends React.Component {
                               }
                            </div>
                            <div className="col-md-6">
-                           {Number(this.state.mahasiswa.numberAbsen) === 99 &&
-                              <div className="form-group">
-                                 <small className="font-weight-bold">No. Absen</small>
-                                 <input type="number" placeholder="No. Absen" className="form-control" onChange={this.handleAbsenChange} disabled={!this.state.mahasiswa}/>
-                           </div>
-                           }
                            <div className="form-group">
                               <small className="font-weight-bold">Mata Kuliah</small>
                               <select className="form-control" disabled={!this.state.mahasiswa} onChange={this.handleSelectMatkulChange}>
