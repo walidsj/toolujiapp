@@ -172,7 +172,9 @@ class Home extends React.Component {
                                        } else {
                                           this.setState({
                                              statusBarcode: 'scan failed. rescaning...'
-                                          }, () => {console.log('scan failed. rescaning...')})
+                                          }, () => {
+                                             // console.log('scan failed. rescaning...')
+                                          })
                                        }
                                     }}
                                     />
