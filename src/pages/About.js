@@ -19,9 +19,6 @@ const About = () => {
                            <label className="font-weight-bold">
                               Laporkan Masalah
                            </label>
-                           <div className="d-block">
-                              Kalau ada error tool ujian maupun kesalahan data mahasiswa silakan menghubungi buat disesuaikan. Tapi kalau mau disesuaikan sendiri langsung via format penamaannya juga gapapa.
-                           </div>
                            <div className="d-block py-2">
                              <a href="https://wa.me/6285157626557" className="px-2 ml-0 mr-1 btn btn-sm btn-success" target="_blank" rel="noreferrer">Via WhatsApp</a>
                              <a href="https://www.instagram.com/pagiwalid" className="px-2 ml-1 btn btn-sm btn-danger" target="_blank" rel="noreferrer">Via Instagram</a>
@@ -40,8 +37,11 @@ const About = () => {
                               Disclaimer
                            </label>
                            <div className="d-block">
-                                 Mohon periksa kembali format penamaan yang berhasil digenerate. Kesalahan format penamaan LJU yang dikumpulkan akibat
-                                 pengguna tool lalai memeriksa kembali dengan benar sesuai ketentuan lembaga bukan tanggungjawab dari developer.
+                              Mohon periksa kembali format penamaan yang berhasil digenerate. Kesalahan format penamaan LJU yang dikumpulkan akibat
+                              pengguna tool lalai memeriksa kembali dengan benar sesuai ketentuan lembaga bukan tanggungjawab dari developer.
+                           </div>
+                           <div className="d-block mt-2">
+                              Kalau ada error tool ujian maupun kesalahan data mahasiswa silakan menghubungi buat disesuaikan. Tapi kalau mau disesuaikan sendiri langsung via format penamaannya juga gapapa.
                            </div>
                         </div>
                      </div>
