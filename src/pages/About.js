@@ -23,8 +23,8 @@ const About = () => {
                               Kalau ada error tool ujian maupun kesalahan data mahasiswa silakan menghubungi buat disesuaikan. Tapi kalau mau disesuaikan sendiri langsung via format penamaannya juga gapapa.
                            </div>
                            <div className="d-block py-2">
-                             <a href="https://wa.me/6285157626557" className="px-2 ml-0 mr-1 btn btn-sm btn-success">Via WhatsApp</a>
-                             <a href="https://www.instagram.com/pagiwalid" className="px-2 ml-1 btn btn-sm btn-danger">Via Instagram</a>
+                             <a href="https://wa.me/6285157626557" className="px-2 ml-0 mr-1 btn btn-sm btn-success" target="_blank" rel="noreferrer">Via WhatsApp</a>
+                             <a href="https://www.instagram.com/pagiwalid" className="px-2 ml-1 btn btn-sm btn-danger" target="_blank" rel="noreferrer">Via Instagram</a>
                            </div>
                         </div>
                         <div className="form-group">
