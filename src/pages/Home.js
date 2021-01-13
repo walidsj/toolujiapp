@@ -20,6 +20,7 @@ class Home extends React.Component {
       formatName: '',
       statusBarcode: 'scanning...',
       showBarcode: false,
+      linkUpload: ''
    }
 
    handleFormatName = () => {
@@ -39,7 +40,8 @@ class Home extends React.Component {
          npm: '',
          mahasiswa: '',
          matkuls: [],
-         matkulSelected: ''
+         matkulSelected: '',
+         linkUpload: ''
       })
    }
 
@@ -81,7 +83,8 @@ class Home extends React.Component {
                            mahasiswa),
                         matkuls: matkuls,
                         statusBarcode: 'scan success',
-                        showBarcode: false
+                        showBarcode: false,
+                        linkUpload: 'http://gg.gg/lju_'+mahasiswa.codeProdi+'_'+mahasiswa.numberSemester + '-' + mahasiswa.class
                      }, () => {
                         this.handleFormatName()
                      })
@@ -233,13 +236,21 @@ class Home extends React.Component {
                            </div>
                            <div className="col-md-6">
                            <div className="form-group">
-                              <small className="font-weight-bold">Mata Kuliah</small>
-                              <select className="form-control" disabled={!this.state.mahasiswa} onChange={this.handleSelectMatkulChange}>
-                                    <option value="">Pilih Mata Kuliah</option>
-                                    {this.state.matkuls.map((matkul) => 
-                                       <option key={matkul.id} value={matkul.id}>{matkul.name}</option>
-                                    )}
-                              </select>
+                                 <small className="font-weight-bold">Mata Kuliah</small>
+                                 <div className="input-group">
+                                    <select className="form-control" disabled={!this.state.mahasiswa} onChange={this.handleSelectMatkulChange}>
+                                       <option value="">Pilih Mata Kuliah</option>
+                                       {this.state.matkuls.map((matkul) => 
+                                          <option key={matkul.id} value={matkul.id}>{matkul.name}</option>
+                                       )}
+                                    </select>
+                                    <a href={this.state.linkUpload} rel="noreferrer" target="_blank" className={`btn btn-primary ${!this.state.linkUpload ? 'disabled':''}`}>
+                                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-cloud-upload-fill mr-2" viewBox="0 0 16 16">
+                                       <path fill-rule="evenodd" d="M8 0a5.53 5.53 0 0 0-3.594 1.342c-.766.66-1.321 1.52-1.464 2.383C1.266 4.095 0 5.555 0 7.318 0 9.366 1.708 11 3.781 11H7.5V5.707L5.354 7.854a.5.5 0 1 1-.708-.708l3-3a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 5.707V11h4.188C14.502 11 16 9.57 16 7.773c0-1.636-1.242-2.969-2.834-3.194C12.923 1.999 10.69 0 8 0zm-.5 14.5V11h1v3.5a.5.5 0 0 1-1 0z"/>
+                                    </svg>
+                                    LJU
+                                    </a>
+                                 </div>
                            </div>
                            <div className="form-group">
                                     {!this.state.formatName &&
@@ -257,10 +268,12 @@ class Home extends React.Component {
                                     }
                            </div>
                            <div className="form-group">
-                              <button onClick={this.copyToClipboard} className="btn btn-success btn-block btn-lg"><svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="bi bi-stickies-fill mr-2"><path fillRule="evenodd" d="M0 1.5A1.5 1.5 0 0 1 1.5 0H13a1 1 0 0 1 1 1H1.5a.5.5 0 0 0-.5.5V14a1 1 0 0 1-1-1V1.5z"></path> <path fillRule="evenodd" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v11A1.5 1.5 0 0 0 3.5 16h6.086a1.5 1.5 0 0 0 1.06-.44l4.915-4.914A1.5 1.5 0 0 0 16 9.586V3.5A1.5 1.5 0 0 0 14.5 2h-11zm6 8.5v4.396c0 .223.27.335.427.177l5.146-5.146a.25.25 0 0 0-.177-.427H10.5a1 1 0 0 0-1 1z"></path></svg>Copy
-                              Penamaan
-                              File
-                        </button>
+                                 <button onClick={this.copyToClipboard} className="btn btn-success btn-block btn-lg" disabled={!this.state.formatName}>
+                                    <svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="bi bi-stickies-fill mr-2"><path fillRule="evenodd" d="M0 1.5A1.5 1.5 0 0 1 1.5 0H13a1 1 0 0 1 1 1H1.5a.5.5 0 0 0-.5.5V14a1 1 0 0 1-1-1V1.5z"></path> <path fillRule="evenodd" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v11A1.5 1.5 0 0 0 3.5 16h6.086a1.5 1.5 0 0 0 1.06-.44l4.915-4.914A1.5 1.5 0 0 0 16 9.586V3.5A1.5 1.5 0 0 0 14.5 2h-11zm6 8.5v4.396c0 .223.27.335.427.177l5.146-5.146a.25.25 0 0 0-.177-.427H10.5a1 1 0 0 0-1 1z"></path></svg>
+                                    Copy
+                                 Penamaan
+                                 File
+                              </button>
                            </div>
                         </div>
                      </div>
