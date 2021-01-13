@@ -7,6 +7,7 @@ import axios from 'axios'
 import woman from '../resources/woman.png'
 import man from '../resources/man.png'
 import Loader from 'react-loader-spinner'
+import Footer from '../components/Footer'
 
 class Home extends React.Component {
 
@@ -281,6 +282,7 @@ class Home extends React.Component {
                </div>
             </div>
             </div>
+      <Footer/>
       </Fragment>
    )   
 }

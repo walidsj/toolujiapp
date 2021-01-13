@@ -1,15 +1,55 @@
 import React, { Fragment } from 'react'
 import { Helmet } from 'react-helmet'
+import Footer from '../components/Footer'
 import NavigationBar from '../components/NavigationBar'
 
 const About = () => {
    return (
       <Fragment>
          <Helmet>
-            <title>Tentang Developer</title>
+            <title>Laporkan Masalah</title>
          </Helmet>
          <NavigationBar/>
-         <h1>About Page</h1>
+         <div id="section" className="container">
+            <div className="row justify-content-center">
+               <div className="col-12 col-md-6">
+                  <div className="card border-0">
+                     <div className="card-body">
+                        <div className="form-group">
+                           <label className="font-weight-bold">
+                              Laporkan Masalah
+                           </label>
+                           <div className="d-block">
+                              Kalau ada error tool ujian maupun kesalahan data mahasiswa silakan menghubungi buat disesuaikan. Tapi kalau mau disesuaikan sendiri langsung via format penamaannya juga gapapa.
+                           </div>
+                           <div className="d-block py-2">
+                             <a href="https://wa.me/6285157626557" className="px-2 ml-0 mr-1 btn btn-sm btn-success">Via WhatsApp</a>
+                             <a href="https://www.instagram.com/pagiwalid" className="px-2 ml-1 btn btn-sm btn-danger">Via Instagram</a>
+                           </div>
+                        </div>
+                        <div className="form-group">
+                           <label className="font-weight-bold">
+                              Bantuan
+                           </label>
+                           <div className="d-block">
+                              Terima kasih Kak udah memakai tool ujian ini. Mohon doanya Kak untuk saudara dan teman-teman kita tercinta yang saat ini sedang sakit, sedang sedih dan berduka, serta yang sedang berada dalam kesulitan apapun itu agar bisa pulih seperti sedia kala. Semoga ujian Kakak dan kita semuanya bisa berjalan lancar dan mendapatkan hasil yang memuaskan. Lulus 100%! Aamiin. ^_^
+                           </div>
+                        </div>
+                        <div className="form-group">
+                           <label className="font-weight-bold">
+                              Disclaimer
+                           </label>
+                           <div className="d-block">
+                                 Mohon periksa kembali format penamaan yang berhasil digenerate. Kesalahan format penamaan LJU yang dikumpulkan akibat
+                                 pengguna tool lalai memeriksa kembali dengan benar sesuai ketentuan lembaga bukan tanggungjawab dari developer.
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <Footer/>
       </Fragment>
    )
 }
