@@ -12,7 +12,7 @@ class Home extends React.Component {
 
    state = {
       loading: false,
-      indicator: 'Masukkan NPM.',
+      indicator: '',
       npm: '',
       mahasiswa: '',
       matkuls: [],
@@ -146,13 +146,18 @@ class Home extends React.Component {
                <div className="card border-0">
                   <div className="card-body">
                      <div className="row">
-                           <div className="col-md-6 mb-4">
+                           <div className="col-md-6">
                               <div className="form-group">
                                  <small className="font-weight-bold">Masukkan NPM</small>
-                                 <div className="input-group mb-4">
+                                 <div className="input-group">
                                     <input type="number" placeholder={(this.state.showBarcode ? this.state.statusBarcode : 'No. Pokok Mahasiswa')} className="form-control" onChange={this.handleNpmChange} disabled={(this.state.disabled)? "disabled" : ""}/>
                                     <button className="btn btn-primary" onClick={this.handleScanBarcode}>{(this.state.showBarcode ? 'TUTUP' : 'SCAN KTM')}</button>
                                  </div>
+                                 {(this.state.indicator && !this.state.mahasiswa && !this.state.loading) &&
+                                       <Fragment>
+                                          <small className="text-danger font-weight-bolder">{this.state.indicator}</small>
+                                       </Fragment>
+                                    }
                               </div>
                               {this.state.showBarcode &&
                                  <center>
@@ -187,13 +192,6 @@ class Home extends React.Component {
                                     <span className="font-weight-bolder">Loading...</span>
                                  </div>
                                 <center><Loader type="ThreeDots" color="#2BAD60" height="32" /></center>
-                                 </Fragment>
-                              }
-                              {(this.state.indicator && !this.state.mahasiswa && !this.state.loading) &&
-                                 <Fragment>
-                                 <div className="form-group mt-0 mb-0 text-center">
-                                    <span className="font-weight-bolder">{this.state.indicator}</span>
-                                 </div>
                                  </Fragment>
                               }
                               {!this.state.loading && this.state.mahasiswa &&
