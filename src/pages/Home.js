@@ -93,7 +93,7 @@ class Home extends React.Component {
                      // console.log(this.state.matkuls)
                }).catch(err => {
                   this.setState({
-                        indicator: 'Mahasiswa tidak ditemukan.',
+                        indicator: 'Mahasiswa tidak ditemukan. Pakai tool versi lama aja.',
                         loading: false
                   }, () => {
                      this.setNullState()
@@ -198,7 +198,7 @@ class Home extends React.Component {
                                  </Fragment>
                               }
                               {!this.state.loading && this.state.mahasiswa &&
-                                 <table class="table-borderless">
+                                 <table class="form-group table-borderless">
                                     <tr>
                                        <td width="1%">
                                           {this.state.mahasiswa.gender === 'Perempuan' &&
