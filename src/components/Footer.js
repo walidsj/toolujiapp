@@ -8,7 +8,9 @@ const Footer = () => {
             Update: 13/01/2021 Versi 1.0.0
          </p>
          <a class="btn btn-sm btn-outline-danger my-2" href="https://trakteer.id/pagiwalid">@pagiwalid</a>
-         <img src="https://hitwebcounter.com/counter/counter.php?page=7707119&amp;style=0008&amp;nbdigits=6&amp;type=ip&amp;initCount=0" title="Tool Penamaan Ujian 2020" alt="Tool Penamaan Ujian 2020" border="0" class="img" />
+         <p>
+            <img src="https://hitwebcounter.com/counter/counter.php?page=7707119&amp;style=0008&amp;nbdigits=6&amp;type=ip&amp;initCount=0" title="Tool Penamaan Ujian 2020" alt="Tool Penamaan Ujian 2020" border="0" class="img" />
+         </p>
       </footer>
    )
 }
