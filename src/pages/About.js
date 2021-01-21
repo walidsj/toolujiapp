@@ -40,7 +40,10 @@ const About = () => {
                               Bantuan
                            </label>
                            <div className="d-block">
-                              Terima kasih Kak udah memakai tool ujian ini. Mohon doanya Kak untuk saudara dan teman-teman kita tercinta yang saat ini sedang sakit, sedang sedih dan berduka, serta yang sedang berada dalam kesulitan apapun itu agar bisa pulih seperti sedia kala. Semoga ujian Kakak dan kita semuanya bisa berjalan lancar dan mendapatkan hasil yang memuaskan. Lulus 100%! Aamiin. ^_^
+                              Mohon doanya untuk saudara dan teman-teman kita tercinta yang saat ini sedang sakit, sedih, maupun berduka, serta yang sedang berada dalam kesulitan apapun itu agar bisa pulih seperti sedia kala. Semoga ujian kita semuanya lancar dan mendapat hasil yang memuaskan.
+                           </div>
+                           <div className="d-block mt-2">
+                              Terima kasih kepada Tamara, Dias, Setya, Silvyra, Yuli Avira, Tiala, Anggarini, dst. yang membantu mengirimkan & mengecek jadwal terbaru.
                            </div>
                         </div>
                         <div className="form-group">
