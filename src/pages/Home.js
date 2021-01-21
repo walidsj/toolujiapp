@@ -42,7 +42,8 @@ class Home extends React.Component {
          mahasiswa: '',
          matkuls: [],
          matkulSelected: '',
-         linkUpload: ''
+         linkUpload: '',
+         formatName: ''
       })
    }
 
