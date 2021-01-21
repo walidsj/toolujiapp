@@ -22,7 +22,7 @@ const About = () => {
                            <div className="d-block py-2">
                              <a href="https://wa.me/6281113207716" className="px-2 ml-0 mr-1 btn btn-sm btn-success" target="_blank" rel="noreferrer">Akuntansi</a>
                              <a href="https://wa.me/6281113509364" className="px-2 ml-1 mr-1 btn btn-sm btn-warning" target="_blank" rel="noreferrer">Pajak</a>
-                             <a href="https://wa.me/6281113509153" className="px-2 ml-1 mr-1 btn btn-sm btn-primary" target="_blank" rel="noreferrer">Bea Cukai</a>
+                             <a href="https://wa.me/6281113509153" className="px-2 ml-1 mr-1 btn btn-sm btn-info" target="_blank" rel="noreferrer">Bea Cukai</a>
                              <a href="https://wa.me/6281113509422" className="px-2 ml-1 btn btn-sm btn-danger" target="_blank" rel="noreferrer">Mankeu</a>
                            </div>
                         </div>
@@ -36,7 +36,7 @@ const About = () => {
                            </div>
                         </div>
                         <div className="form-group">
-                           <label className="font-weight-bold">
+                           <label className="font-weight-bold text-info">
                               Bantuan
                            </label>
                            <div className="d-block">
@@ -47,7 +47,7 @@ const About = () => {
                            </div>
                         </div>
                         <div className="form-group">
-                           <label className="font-weight-bold">
+                           <label className="font-weight-bold text-info">
                               Disclaimer
                            </label>
                            <div className="d-block">

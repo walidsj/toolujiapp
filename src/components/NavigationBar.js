@@ -5,7 +5,7 @@ import logo from '../resources/apel-cute.png'
 const NavigationBar = () => {
    return (
       <Fragment>
-       <div className="d-flex flex-column flex-md-row align-items-center px-3 py-2 px-md-4 mb-3 bg-white border-bottom shadow-sm">
+       <div className="d-flex flex-column flex-md-row align-items-center px-3 py-2 px-md-4 mb-3">
             <NavLink to="/" exact className="navbar-brand mr-0 mr-md-auto text-center">
                <img src={logo} width="48" height="48" alt="" loading="lazy" className="d-inline-block align-top"/>
                <h5 className="my-0 mr-md-auto font-weight-bold text-dark">Tool Ujian</h5>
