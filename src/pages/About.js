@@ -37,6 +37,16 @@ const About = () => {
                         </div>
                         <div className="form-group">
                            <label className="font-weight-bold text-info">
+                              Sumber Data
+                           </label>
+                           <ul>
+                              <li><a href="https://walidsj.github.io/toolujian/doc/peng4.pdf">PENG-4/PKN/2021</a></li>
+                              <li><a href="https://walidsj.github.io/toolujian/doc/peng172.pdf">PENG-172/PKN/2020</a></li>
+                              <li><a href="https://walidsj.github.io/toolujian/doc/database.xlsx">Database Excel</a></li>
+                           </ul>
+                        </div>
+                        <div className="form-group">
+                           <label className="font-weight-bold text-info">
                               Bantuan
                            </label>
                            <div className="d-block">
