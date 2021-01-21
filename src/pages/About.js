@@ -32,7 +32,7 @@ const About = () => {
                            </label>
                            <div className="d-block py-2">
                              <a href="https://wa.me/6285157626557" className="px-2 ml-0 mr-1 btn btn-sm btn-success" target="_blank" rel="noreferrer">Via WhatsApp</a>
-                             <a href="https://www.instagram.com/pagiwalid" className="px-2 ml-1 btn btn-sm btn-danger" target="_blank" rel="noreferrer">Via Instagram</a>
+                             <a href="https://msng.link/o/?walidsj=tg" className="px-2 ml-1 btn btn-sm btn-info" target="_blank" rel="noreferrer">Via Telegram</a>
                            </div>
                         </div>
                         <div className="form-group">
