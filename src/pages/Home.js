@@ -159,7 +159,7 @@ class Home extends React.Component {
                                  </div>
                                  {(this.state.indicator && !this.state.mahasiswa && !this.state.loading) &&
                                        <Fragment>
-                                          <div class="invalid-feedback">{this.state.indicator}</div>
+                                          <div class="invalid-feedback d-block">{this.state.indicator}</div>
                                        </Fragment>
                                     }
                               </div>
@@ -239,7 +239,7 @@ class Home extends React.Component {
                            <div className="form-group">
                                  <label className="font-weight-bold">Mata Kuliah</label>
                                  <div className="input-group">
-                                    <select className="form-control" disabled={!this.state.mahasiswa} onChange={this.handleSelectMatkulChange}>
+                                    <select className={`form-control ${!this.state.matkulSelected ? '' : 'is-valid'}`} disabled={!this.state.mahasiswa} onChange={this.handleSelectMatkulChange}>
                                        <option value="">Pilih Mata Kuliah</option>
                                        {this.state.matkuls.map((matkul) => 
                                           <option key={matkul.id} value={matkul.id}>{matkul.name}</option>
