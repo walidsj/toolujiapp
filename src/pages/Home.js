@@ -83,7 +83,7 @@ class Home extends React.Component {
                            },
                            mahasiswa),
                         matkuls: matkuls,
-                        statusBarcode: 'scan success',
+                        statusBarcode: 'Scan success',
                         showBarcode: false,
                         linkUpload: 'http://gg.gg/lju_'+mahasiswa.codeProdi+'_'+mahasiswa.numberSemester + '-' + mahasiswa.class
                      }, () => {
@@ -152,14 +152,14 @@ class Home extends React.Component {
                      <div className="row">
                            <div className="col-md-6">
                               <div className="form-group">
-                                 <small className="font-weight-bold">Masukkan NPM</small>
+                                 <label className="font-weight-bold">No. Pokok Mahasiswa</label>
                                  <div className="input-group">
-                                    <input type="number" placeholder={(this.state.showBarcode ? this.state.statusBarcode : 'No. Pokok Mahasiswa')} className="form-control" onChange={this.handleNpmChange} disabled={(this.state.disabled)? "disabled" : ""}/>
-                                    <button className="btn btn-primary" onClick={this.handleScanBarcode}>{(this.state.showBarcode ? 'TUTUP' : 'SCAN KTM')}</button>
+                                    <input type="number" placeholder={(this.state.showBarcode ? this.state.statusBarcode : 'Masukkan NPM')} className={`form-control ${!this.state.mahasiswa ? (!this.state.indicator ? '' : 'is-invalid') : 'is-valid'}`} onChange={this.handleNpmChange} disabled={(this.state.disabled)? "disabled" : ""}/>
+                                    <button className="btn btn-primary" onClick={this.handleScanBarcode}>{(this.state.showBarcode ? 'Tutup' : 'Scan KTM')}</button>
                                  </div>
                                  {(this.state.indicator && !this.state.mahasiswa && !this.state.loading) &&
                                        <Fragment>
-                                          <small className="text-danger font-weight-bolder">{this.state.indicator}</small>
+                                          <div class="invalid-feedback">{this.state.indicator}</div>
                                        </Fragment>
                                     }
                               </div>
@@ -180,7 +180,7 @@ class Home extends React.Component {
                                           })
                                        } else {
                                           this.setState({
-                                             statusBarcode: 'scan failed. rescaning...'
+                                             statusBarcode: 'Scan failed. Rescaning...'
                                           }, () => {
                                              // console.log('scan failed. rescaning...')
                                           })
@@ -237,7 +237,7 @@ class Home extends React.Component {
                            </div>
                            <div className="col-md-6">
                            <div className="form-group">
-                                 <small className="font-weight-bold">Mata Kuliah</small>
+                                 <label className="font-weight-bold">Mata Kuliah</label>
                                  <div className="input-group">
                                     <select className="form-control" disabled={!this.state.mahasiswa} onChange={this.handleSelectMatkulChange}>
                                        <option value="">Pilih Mata Kuliah</option>
