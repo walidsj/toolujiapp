@@ -42,7 +42,8 @@ const About = () => {
                            <ul>
                               <li><a href="https://walidsj.github.io/toolujian/doc/peng4.pdf">PENG-4/PKN/2021</a></li>
                               <li><a href="https://walidsj.github.io/toolujian/doc/peng172.pdf">PENG-172/PKN/2020</a></li>
-                              <li><a href="https://walidsj.github.io/toolujian/doc/database.xlsx">Database Excel</a></li>
+                              <li><a href="https://walidsj.github.io/toolujian/doc/database new.xlsx">Database Excel Baru</a></li>
+                              <li><a href="https://walidsj.github.io/toolujian/doc/database.xlsx">Database Excel Lama</a></li>
                            </ul>
                         </div>
                         <div className="form-group">
