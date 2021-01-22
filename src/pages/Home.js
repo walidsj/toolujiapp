@@ -243,7 +243,7 @@ class Home extends React.Component {
                                     <select className={`form-control ${!this.state.matkulSelected ? '' : 'is-valid'}`} disabled={!this.state.mahasiswa} onChange={this.handleSelectMatkulChange}>
                                        <option value="">Pilih Mata Kuliah</option>
                                        {this.state.matkuls.map((matkul) => 
-                                          <option key={matkul.id} value={matkul.id}>{matkul.name} ({matkul.sessionExam})</option>
+                                          <option key={matkul.id} value={matkul.id}>{matkul.sessionExam} - {matkul.name}</option>
                                        )}
                                     </select>
                                     <a href={this.state.linkUpload} rel="noreferrer" target="_blank" className={`btn btn-primary ${!this.state.linkUpload ? 'disabled':''}`}>
