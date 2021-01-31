@@ -14,6 +14,7 @@ class Home extends React.Component {
    state = {
       loading: false,
       indicator: '',
+      indicatorSuccess: '',
       npm: '',
       mahasiswa: '',
       matkuls: [],
@@ -43,6 +44,7 @@ class Home extends React.Component {
          matkuls: [],
          matkulSelected: '',
          linkUpload: '',
+         indicatorSuccess: '',
          formatName: ''
       })
    }
@@ -103,7 +105,6 @@ class Home extends React.Component {
                   }, () => {
                      this.setNullState()
                   })
-                  // console.log(err)
                })
          })
       } else {
@@ -142,18 +143,18 @@ class Home extends React.Component {
    };
    
    componentDidMount() {
-      let documentData = JSON.parse(localStorage.getItem('document'))
+      let document = JSON.parse(localStorage.getItem('document'))
 
       if (localStorage.getItem('document')) {
          this.setState({
-            mahasiswa: documentData.mahasiswa,
-            matkuls: documentData.matkuls,
-            npm: documentData.npm,
-            linkUpload: documentData.linkUpload
+            indicatorSuccess: 'Hasil pencarian NPM ' + document.npm + ' sebelumnya. Masukkan NPM lagi jika ingin update.',
+            mahasiswa: document.mahasiswa,
+            matkuls: document.matkuls,
+            // npm: document.npm,
+            linkUpload: document.linkUpload
          }, () => {
                this.handleFormatName()
          })
-         console.log(documentData)
       }
    }
 
@@ -181,7 +182,12 @@ class Home extends React.Component {
                                        <Fragment>
                                           <div class="invalid-feedback d-block">{this.state.indicator}</div>
                                        </Fragment>
-                                    }
+                                 }
+                                 {(this.state.indicatorSuccess && !this.state.loading) &&
+                                       <Fragment>
+                                          <div class="invalid-feedback text-success d-block">{this.state.indicatorSuccess}</div>
+                                       </Fragment>
+                                 }
                               </div>
                               {this.state.showBarcode &&
                                  <center>
