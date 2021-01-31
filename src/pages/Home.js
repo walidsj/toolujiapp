@@ -140,7 +140,7 @@ class Home extends React.Component {
    };
    
    componentDidMount() {
-      let documentData = JSON.parse(localStorage.getItem('document'))
+      const documentData = JSON.parse(localStorage.getItem('document'))
 
       if (localStorage.getItem('document')) {
          this.setState({
