@@ -148,10 +148,10 @@ class Home extends React.Component {
 
       if (localStorage.getItem('document')) {
          this.setState({
-            indicatorSuccess: 'Hasil cari ' + document.npm + ' sebelumnya, masukkan NPM jika ingin update.',
+            indicatorSuccess: 'Hasil pencarian sebelumnya, masukkan ulang NPM untuk update.',
             mahasiswa: document.mahasiswa,
             matkuls: document.matkuls,
-            // npm: document.npm,
+            npm: document.npm,
             linkUpload: document.linkUpload
          }, () => {
                this.handleFormatName()
