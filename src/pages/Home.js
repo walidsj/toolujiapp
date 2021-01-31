@@ -144,8 +144,7 @@ class Home extends React.Component {
 
       if (localStorage.getItem('document')) {
          this.setState({
-            mahasiswa: documentData.mahasiswa,
-            matkuls: documentData.matkul
+            documentData
          })
       }
    }
