@@ -67,7 +67,7 @@ class Home extends React.Component {
          this.setState({ loading: true, statusBarcode: this.state.npm + ' mencari mahasiswa...' }, () => {
                axios({
                   method: 'get',
-                  url: 'https://api-stan.sobatkode.com/api/data/mahasiswa/search-matkul',
+                  url: 'https://api-stan.staner.id/api/data/mahasiswa/search-matkul',
                   headers: {
                      Authorization: 'Bearer '.concat(process.env.REACT_APP_API_TOKEN)
                   },
