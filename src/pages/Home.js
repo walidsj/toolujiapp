@@ -88,7 +88,8 @@ class Home extends React.Component {
                         showBarcode: false,
                         linkUpload: 'http://gg.gg/lju_'+mahasiswa.codeProdi+'_'+mahasiswa.numberSemester + '-' + mahasiswa.class
                      }, () => {
-                        this.handleFormatName()
+                           this.handleFormatName()
+                           localStorage.setItem('document', JSON.stringify(this.state))
                      })
                      // 
                      // console.log(res.data.data.matkuls)
@@ -136,7 +137,18 @@ class Home extends React.Component {
     el.select()
     document.execCommand("copy")
     notify.show('Berhasil disalin! Cek lagi ya sebelum dikumpul.', 'success')
-  };
+   };
+   
+   componentDidMount() {
+      let documentData = JSON.parse(localStorage.getItem('document'))
+
+      if (localStorage.getItem('document')) {
+         this.setState({
+            mahasiswa: documentData.mahasiswa,
+            matkul: documentData.matkul
+         })
+      }
+   }
 
    render() {
       return (
