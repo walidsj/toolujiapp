@@ -88,7 +88,8 @@ class Home extends React.Component {
                         matkuls: matkuls,
                         statusBarcode: 'Scan success',
                         showBarcode: false,
-                        linkUpload: 'http://gg.gg/lju_'+mahasiswa.codeProdi+'_'+mahasiswa.numberSemester + '-' + mahasiswa.class
+                        linkUpload: 'http://gg.gg/lju_'+mahasiswa.codeProdi+'_'+mahasiswa.numberSemester + '-' + mahasiswa.class,
+                        indicatorSuccess: ''
                      }, () => {
                            this.handleFormatName()
                            localStorage.setItem('document', JSON.stringify({
