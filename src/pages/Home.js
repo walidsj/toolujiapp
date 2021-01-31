@@ -79,21 +79,23 @@ class Home extends React.Component {
                      let matkuls = res.data.data.matkuls
                      this.setState({
                         loading: false,
-                        mahasiswa: Object.assign(this.state.mahasiswa, {
-                           classSemester: mahasiswa.numberSemester + '-' + mahasiswa.class
-                           },
-                           mahasiswa),
+                        mahasiswa: {
+                           ...mahasiswa,
+                           ...{ classSemester: mahasiswa.numberSemester + '-' + mahasiswa.class }
+                        },
                         matkuls: matkuls,
                         statusBarcode: 'Scan success',
                         showBarcode: false,
                         linkUpload: 'http://gg.gg/lju_'+mahasiswa.codeProdi+'_'+mahasiswa.numberSemester + '-' + mahasiswa.class
                      }, () => {
                            this.handleFormatName()
-                           localStorage.setItem('document', JSON.stringify(this.state))
+                           localStorage.setItem('document', JSON.stringify({
+                              mahasiswa: this.state.mahasiswa,
+                              matkuls: this.state.matkuls,
+                              npm: this.state.npm,
+                              linkUpload: this.state.linkUpload
+                           }))
                      })
-                     // 
-                     // console.log(res.data.data.matkuls)
-                     // console.log(this.state.matkuls)
                }).catch(err => {
                   this.setState({
                         indicator: 'Mahasiswa tidak ditemukan. Pakai tool versi lama aja.',
@@ -140,12 +142,18 @@ class Home extends React.Component {
    };
    
    componentDidMount() {
-      const documentData = JSON.parse(localStorage.getItem('document'))
+      let documentData = JSON.parse(localStorage.getItem('document'))
 
       if (localStorage.getItem('document')) {
          this.setState({
-            documentData
+            mahasiswa: documentData.mahasiswa,
+            matkuls: documentData.matkuls,
+            npm: documentData.npm,
+            linkUpload: documentData.linkUpload
+         }, () => {
+               this.handleFormatName()
          })
+         console.log(documentData)
       }
    }
 
@@ -166,7 +174,7 @@ class Home extends React.Component {
                               <div className="form-group">
                                  <label className="font-weight-bold">No. Pokok Mahasiswa</label>
                                  <div className="input-group">
-                                    <input type="number" placeholder={(this.state.showBarcode ? this.state.statusBarcode : 'Masukkan NPM')} className={`form-control ${!this.state.mahasiswa ? (!this.state.indicator ? '' : 'is-invalid') : 'is-valid'}`} onChange={this.handleNpmChange} disabled={(this.state.disabled)? "disabled" : ""}/>
+                                    <input type="number" placeholder={(this.state.showBarcode ? this.state.statusBarcode : (this.state.npm ? this.state.npm : 'Masukkan NPM'))} className={`form-control ${!this.state.mahasiswa ? (!this.state.indicator ? '' : 'is-invalid') : 'is-valid'}`} onChange={this.handleNpmChange} disabled={(this.state.disabled)? "disabled" : ""}/>
                                     <button className="btn btn-primary" onClick={this.handleScanBarcode}>{(this.state.showBarcode ? 'Tutup' : 'Scan KTM')}</button>
                                  </div>
                                  {(this.state.indicator && !this.state.mahasiswa && !this.state.loading) &&
