@@ -142,6 +142,30 @@ class Home extends React.Component {
     document.execCommand("copy")
     notify.show('Berhasil disalin! Cek lagi ya sebelum dikumpul.', 'success')
    };
+
+   copyNameToClipboard = () => {
+    const el = this.inputName
+    el.select()
+    document.execCommand("copy")
+    notify.show('Nama berhasil disalin!', 'success', 500)
+   };
+
+   copyNpmToClipboard = () => {
+    const el = this.inputNpm
+    el.select()
+    document.execCommand("copy")
+    notify.show('NPM berhasil disalin!', 'success', 500)
+   };
+
+   copyMatkulToClipboard = () => {
+    var input = document.createElement("input")
+    document.body.appendChild(input)
+    input.value = this.state.matkulSelected.name
+    input.select()
+    document.execCommand("copy")
+    document.body.removeChild(input)
+    notify.show('Mata Kuliah berhasil disalin!', 'success', 500)
+   };
    
    componentDidMount() {
       let document = JSON.parse(localStorage.getItem('document'))
@@ -245,17 +269,35 @@ class Home extends React.Component {
                                           }
                                        </td>
                                        <td>
-                                          <div className="form-group mt-0 mb-0 pl-2 py-0 pr-0">
-                                             <span className="font-weight-bolder">{ this.state.mahasiswa.name }</span>
+                                       <div className="form-group m-0 py-0 pl-2">
+                                          <div className="input-group">
+                                             <input className="form-control py-0 border-0" style={{ padding: "0", height: "1.5em" }}
+                                             ref={(input) => this.inputName = input}
+                                             value={this.state.mahasiswa.name}
+                                          />
+                                                <button onClick={this.copyNameToClipboard} className="btn btn-sm p-0">
+                                                      <svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="bi bi-stickies-fill text-success"><path fillRule="evenodd" d="M0 1.5A1.5 1.5 0 0 1 1.5 0H13a1 1 0 0 1 1 1H1.5a.5.5 0 0 0-.5.5V14a1 1 0 0 1-1-1V1.5z"></path><path fillRule="evenodd" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v11A1.5 1.5 0 0 0 3.5 16h6.086a1.5 1.5 0 0 0 1.06-.44l4.915-4.914A1.5 1.5 0 0 0 16 9.586V3.5A1.5 1.5 0 0 0 14.5 2h-11zm6 8.5v4.396c0 .223.27.335.427.177l5.146-5.146a.25.25 0 0 0-.177-.427H10.5a1 1 0 0 0-1 1z"></path></svg>
+                                             </button>
+                                             </div>
                                           </div>
-                                          <div className="form-group mt-0 mb-0 pl-2 py-0 pr-0">
-                                             <span>{this.state.mahasiswa.nameProdi} {this.state.mahasiswa.yearGeneration}</span>
+                                       <div className="form-group m-0 py-0 pl-2">
+                                          <input className="form-control border-0" style={{ padding: "0", height: "1.5em" }}
+                                             value={this.state.mahasiswa.nameProdi+' '+this.state.mahasiswa.yearGeneration} />
                                           </div>
-                                          <div className="form-group mt-0 mb-0 pl-2 py-0 pr-0">
-                                                <span>{this.state.mahasiswa.npm}</span>
+                                       <div className="form-group m-0 py-0 pl-2">
+                                          <div className="input-group">
+                                             <input className="form-control border-0" style={{ padding: "0", height: "1.5em" }}
+                                             ref={(input) => this.inputNpm = input}
+                                             value={this.state.mahasiswa.npm}
+                                          />
+                                             <button onClick={this.copyNpmToClipboard} className="btn btn-sm p-0">
+                                                   <svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="bi bi-stickies-fill text-success"><path fillRule="evenodd" d="M0 1.5A1.5 1.5 0 0 1 1.5 0H13a1 1 0 0 1 1 1H1.5a.5.5 0 0 0-.5.5V14a1 1 0 0 1-1-1V1.5z"></path><path fillRule="evenodd" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v11A1.5 1.5 0 0 0 3.5 16h6.086a1.5 1.5 0 0 0 1.06-.44l4.915-4.914A1.5 1.5 0 0 0 16 9.586V3.5A1.5 1.5 0 0 0 14.5 2h-11zm6 8.5v4.396c0 .223.27.335.427.177l5.146-5.146a.25.25 0 0 0-.177-.427H10.5a1 1 0 0 0-1 1z"></path></svg>
+                                              </button>
                                           </div>
-                                          <div className="form-group mt-0 mb-0 pl-2 py-0 pr-0">
-                                                <span>{this.state.mahasiswa.classSemester} ({this.state.mahasiswa.numberAbsen})</span>
+                                          </div>
+                                       <div className="form-group m-0 py-0 pl-2">
+                                          <input className="form-control border-0" style={{ padding: "0", height: "1.5em" }}
+                                             value={this.state.mahasiswa.classSemester + ' ' + this.state.mahasiswa.numberAbsen} />
                                           </div>
                                        </td>
                                     </tr>
@@ -278,6 +320,9 @@ class Home extends React.Component {
                                     </svg>
                                     LJU
                                     </a>
+                                    <button onClick={this.copyMatkulToClipboard} className="btn btn-sm" disabled={(!this.state.matkulSelected)? "disabled" : ""}>
+                                                   <svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="bi bi-stickies-fill text-success"><path fillRule="evenodd" d="M0 1.5A1.5 1.5 0 0 1 1.5 0H13a1 1 0 0 1 1 1H1.5a.5.5 0 0 0-.5.5V14a1 1 0 0 1-1-1V1.5z"></path><path fillRule="evenodd" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v11A1.5 1.5 0 0 0 3.5 16h6.086a1.5 1.5 0 0 0 1.06-.44l4.915-4.914A1.5 1.5 0 0 0 16 9.586V3.5A1.5 1.5 0 0 0 14.5 2h-11zm6 8.5v4.396c0 .223.27.335.427.177l5.146-5.146a.25.25 0 0 0-.177-.427H10.5a1 1 0 0 0-1 1z"></path></svg>
+                                    </button>
                                  </div>
                            </div>
                            <div className="form-group">
@@ -297,7 +342,7 @@ class Home extends React.Component {
                            </div>
                            <div className="form-group">
                                  <button onClick={this.copyToClipboard} className="btn btn-success btn-block btn-lg" disabled={!this.state.formatName}>
-                                    <svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="bi bi-stickies-fill mr-2"><path fillRule="evenodd" d="M0 1.5A1.5 1.5 0 0 1 1.5 0H13a1 1 0 0 1 1 1H1.5a.5.5 0 0 0-.5.5V14a1 1 0 0 1-1-1V1.5z"></path> <path fillRule="evenodd" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v11A1.5 1.5 0 0 0 3.5 16h6.086a1.5 1.5 0 0 0 1.06-.44l4.915-4.914A1.5 1.5 0 0 0 16 9.586V3.5A1.5 1.5 0 0 0 14.5 2h-11zm6 8.5v4.396c0 .223.27.335.427.177l5.146-5.146a.25.25 0 0 0-.177-.427H10.5a1 1 0 0 0-1 1z"></path></svg>
+                                    <svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="bi bi-stickies-fill mr-2"><path fillRule="evenodd" d="M0 1.5A1.5 1.5 0 0 1 1.5 0H13a1 1 0 0 1 1 1H1.5a.5.5 0 0 0-.5.5V14a1 1 0 0 1-1-1V1.5z"></path><path fillRule="evenodd" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v11A1.5 1.5 0 0 0 3.5 16h6.086a1.5 1.5 0 0 0 1.06-.44l4.915-4.914A1.5 1.5 0 0 0 16 9.586V3.5A1.5 1.5 0 0 0 14.5 2h-11zm6 8.5v4.396c0 .223.27.335.427.177l5.146-5.146a.25.25 0 0 0-.177-.427H10.5a1 1 0 0 0-1 1z"></path></svg>
                                     Copy Format
                               </button>
                            </div>
