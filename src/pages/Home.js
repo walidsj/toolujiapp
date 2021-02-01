@@ -297,7 +297,7 @@ class Home extends React.Component {
                                           </div>
                                        <div className="form-group m-0 py-0 pl-2">
                                           <input className="form-control border-0" style={{ padding: "0", height: "1.5em" }}
-                                             value={this.state.mahasiswa.classSemester + ' ' + this.state.mahasiswa.numberAbsen} />
+                                             value={this.state.mahasiswa.classSemester + ' (' + this.state.mahasiswa.numberAbsen + ')'} />
                                           </div>
                                        </td>
                                     </tr>
