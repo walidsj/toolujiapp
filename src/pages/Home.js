@@ -217,7 +217,7 @@ class Home extends React.Component {
                      <div className="row">
                            <div className="col-md-6">
                               <div className="form-group">
-                                 <label className="font-weight-bold">No. Pokok Mahasiswa</label>
+                                 {/* <label className="font-weight-bold">No. Pokok Mahasiswa</label> */}
                                  <div className="input-group">
                                     <input type="number" placeholder={(this.state.showBarcode ? this.state.statusBarcode : (this.state.npm ? this.state.npm : 'Masukkan NPM'))} className={`form-control ${!this.state.mahasiswa ? (!this.state.indicator ? '' : 'is-invalid') : 'is-valid'}`} onChange={this.handleNpmChange} disabled={(this.state.disabled)? "disabled" : ""}/>
                                     <button className="btn btn-primary" onClick={this.handleScanBarcode}>{(this.state.showBarcode ? 'Tutup' : 'Scan KTM')}</button>
@@ -338,7 +338,7 @@ class Home extends React.Component {
                            </div>
                            <div className="col-md-6">
                            <div className="form-group">
-                                 <label className="font-weight-bold">Mata Kuliah</label>
+                                 {/* <label className="font-weight-bold">Mata Kuliah</label> */}
                                  <div className="input-group">
                                     <select className={`form-control ${!this.state.matkulSelected ? '' : 'is-valid'}`} disabled={!this.state.mahasiswa} onChange={this.handleSelectMatkulChange}>
                                        <option value="">Pilih Mata Kuliah</option>
