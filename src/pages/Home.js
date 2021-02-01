@@ -144,17 +144,33 @@ class Home extends React.Component {
    };
 
    copyNameToClipboard = () => {
-    const el = this.inputName
-    el.select()
+    var input = document.createElement("input")
+    document.body.appendChild(input)
+    input.value = this.state.mahasiswa.name
+    input.select()
     document.execCommand("copy")
+    document.body.removeChild(input)
     notify.show('Nama berhasil disalin!', 'success', 500)
    };
 
    copyNpmToClipboard = () => {
-    const el = this.inputNpm
-    el.select()
+    var input = document.createElement("input")
+    document.body.appendChild(input)
+    input.value = this.state.mahasiswa.npm
+    input.select()
     document.execCommand("copy")
+    document.body.removeChild(input)
     notify.show('NPM berhasil disalin!', 'success', 500)
+   };
+
+   copyEmailToClipboard = () => {
+    var input = document.createElement("input")
+    document.body.appendChild(input)
+    input.value = this.state.mahasiswa.email
+    input.select()
+    document.execCommand("copy")
+    document.body.removeChild(input)
+    notify.show('Alamat Email berhasil disalin!', 'success', 500)
    };
 
    copyMatkulToClipboard = () => {
@@ -271,7 +287,18 @@ class Home extends React.Component {
                                        <td>
                                        <div className="form-group m-0 py-0 pl-2">
                                           <div className="input-group">
-                                             <input className="form-control py-0 border-0" style={{ padding: "0", height: "1.5em" }}
+                                             <input disabled="disabled" className="form-control form-control-sm py-0 border-0 bg-white text-muted" style={{ padding: "0", height: "1.5em" }}
+                                             ref={(input) => this.inputEmail = input}
+                                             value={this.state.mahasiswa.email}
+                                          />
+                                                <button onClick={this.copyEmailToClipboard} className="btn btn-sm py-0">
+                                                      <svg width="1em" height="1em" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" className="bi bi-stickies-fill text-success"><path fillRule="evenodd" d="M0 1.5A1.5 1.5 0 0 1 1.5 0H13a1 1 0 0 1 1 1H1.5a.5.5 0 0 0-.5.5V14a1 1 0 0 1-1-1V1.5z"></path><path fillRule="evenodd" d="M3.5 2A1.5 1.5 0 0 0 2 3.5v11A1.5 1.5 0 0 0 3.5 16h6.086a1.5 1.5 0 0 0 1.06-.44l4.915-4.914A1.5 1.5 0 0 0 16 9.586V3.5A1.5 1.5 0 0 0 14.5 2h-11zm6 8.5v4.396c0 .223.27.335.427.177l5.146-5.146a.25.25 0 0 0-.177-.427H10.5a1 1 0 0 0-1 1z"></path></svg>
+                                             </button>
+                                             </div>
+                                       </div>
+                                       <div className="form-group m-0 py-0 pl-2">
+                                          <div className="input-group">
+                                             <input disabled="disabled" className="form-control py-0 border-0 bg-white" style={{ padding: "0", height: "1.5em" }}
                                              ref={(input) => this.inputName = input}
                                              value={this.state.mahasiswa.name}
                                           />
@@ -281,12 +308,12 @@ class Home extends React.Component {
                                              </div>
                                           </div>
                                        <div className="form-group m-0 py-0 pl-2">
-                                          <input className="form-control border-0" style={{ padding: "0", height: "1.5em" }}
+                                          <input disabled="disabled" className="form-control py-0 border-0 bg-white" style={{ padding: "0", height: "1.5em" }}
                                              value={this.state.mahasiswa.nameProdi+' '+this.state.mahasiswa.yearGeneration} />
                                           </div>
                                        <div className="form-group m-0 py-0 pl-2">
                                           <div className="input-group">
-                                             <input className="form-control border-0" style={{ padding: "0", height: "1.5em" }}
+                                             <input disabled="disabled" className="form-control py-0 border-0 bg-white" style={{ padding: "0", height: "1.5em" }}
                                              ref={(input) => this.inputNpm = input}
                                              value={this.state.mahasiswa.npm}
                                           />
@@ -296,7 +323,7 @@ class Home extends React.Component {
                                           </div>
                                           </div>
                                        <div className="form-group m-0 py-0 pl-2">
-                                          <input className="form-control border-0" style={{ padding: "0", height: "1.5em" }}
+                                          <input disabled="disabled" className="form-control py-0 border-0 bg-white" style={{ padding: "0", height: "1.5em" }}
                                              value={this.state.mahasiswa.classSemester + ' (' + this.state.mahasiswa.numberAbsen + ')'} />
                                           </div>
                                        </td>
