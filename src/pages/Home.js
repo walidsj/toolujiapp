@@ -137,14 +137,17 @@ class Home extends React.Component {
    }
 
    copyToClipboard = () => {
-    const el = this.textArea
-    el.select()
+    let input = document.createElement("input")
+    document.body.appendChild(input)
+    input.value = this.state.formatName
+    input.select()
     document.execCommand("copy")
+    document.body.removeChild(input)
     notify.show('Berhasil disalin! Cek lagi ya sebelum dikumpul.', 'success')
    };
 
    copyNameToClipboard = () => {
-    var input = document.createElement("input")
+    let input = document.createElement("input")
     document.body.appendChild(input)
     input.value = this.state.mahasiswa.name
     input.select()
@@ -154,7 +157,7 @@ class Home extends React.Component {
    };
 
    copyNpmToClipboard = () => {
-    var input = document.createElement("input")
+    let input = document.createElement("input")
     document.body.appendChild(input)
     input.value = this.state.mahasiswa.npm
     input.select()
@@ -164,7 +167,7 @@ class Home extends React.Component {
    };
 
    copyEmailToClipboard = () => {
-    var input = document.createElement("input")
+    let input = document.createElement("input")
     document.body.appendChild(input)
     input.value = this.state.mahasiswa.email
     input.select()
@@ -174,7 +177,7 @@ class Home extends React.Component {
    };
 
    copyMatkulToClipboard = () => {
-    var input = document.createElement("input")
+    let input = document.createElement("input")
     document.body.appendChild(input)
     input.value = this.state.matkulSelected.name
     input.select()
@@ -266,9 +269,10 @@ class Home extends React.Component {
                                  </Fragment>
                               }
                               {!this.state.loading && this.state.mahasiswa &&
-                                 <table class="form-group table-borderless">
+                                 <div className="alert alert-warning p-2">
+                                 <table className="table-borderless">
                                     <tr>
-                                       <td width="1%">
+                                       <td className="bg-transparent" width="1%">
                                           {this.state.mahasiswa.gender === 'Perempuan' &&
                                              <Fragment>
                                              <div className="form-group text-center">
@@ -284,10 +288,10 @@ class Home extends React.Component {
                                              </Fragment>
                                           }
                                        </td>
-                                       <td>
+                                       <td className="bg-transparent">
                                        <div className="form-group m-0 py-0 pl-2">
                                           <div className="input-group">
-                                             <input disabled="disabled" className="form-control form-control-sm py-0 border-0 bg-white text-muted" style={{ padding: "0", height: "1.5em" }}
+                                             <input disabled="disabled" className="form-control form-control-sm border-0 bg-transparent text-muted" style={{ padding: "0", height: "1.5em" }}
                                              ref={(input) => this.inputEmail = input}
                                              value={this.state.mahasiswa.email}
                                           />
@@ -298,7 +302,7 @@ class Home extends React.Component {
                                        </div>
                                        <div className="form-group m-0 py-0 pl-2">
                                           <div className="input-group">
-                                             <input disabled="disabled" className="form-control py-0 border-0 bg-white" style={{ padding: "0", height: "1.5em" }}
+                                             <input disabled="disabled" className="form-control border-0 bg-transparent" style={{ padding: "0", height: "1.5em" }}
                                              ref={(input) => this.inputName = input}
                                              value={this.state.mahasiswa.name}
                                           />
@@ -308,12 +312,12 @@ class Home extends React.Component {
                                              </div>
                                           </div>
                                        <div className="form-group m-0 py-0 pl-2">
-                                          <input disabled="disabled" className="form-control py-0 border-0 bg-white" style={{ padding: "0", height: "1.5em" }}
+                                          <input disabled="disabled" className="form-control border-0 bg-transparent" style={{ padding: "0", height: "1.5em" }}
                                              value={this.state.mahasiswa.nameProdi+' '+this.state.mahasiswa.yearGeneration} />
                                           </div>
                                        <div className="form-group m-0 py-0 pl-2">
                                           <div className="input-group">
-                                             <input disabled="disabled" className="form-control py-0 border-0 bg-white" style={{ padding: "0", height: "1.5em" }}
+                                             <input disabled="disabled" className="form-control border-0 bg-transparent" style={{ padding: "0", height: "1.5em" }}
                                              ref={(input) => this.inputNpm = input}
                                              value={this.state.mahasiswa.npm}
                                           />
@@ -323,12 +327,13 @@ class Home extends React.Component {
                                           </div>
                                           </div>
                                        <div className="form-group m-0 py-0 pl-2">
-                                          <input disabled="disabled" className="form-control py-0 border-0 bg-white" style={{ padding: "0", height: "1.5em" }}
+                                          <input disabled="disabled" className="form-control border-0 bg-transparent" style={{ padding: "0", height: "1.5em" }}
                                              value={this.state.mahasiswa.classSemester + ' (' + this.state.mahasiswa.numberAbsen + ')'} />
                                           </div>
                                        </td>
                                     </tr>
                                  </table>
+                              </div>
                               }
                            </div>
                            <div className="col-md-6">
@@ -353,19 +358,9 @@ class Home extends React.Component {
                                  </div>
                            </div>
                            <div className="form-group">
-                                    {!this.state.formatName &&
-                                       <div id="hasil" role="alert" className="alert alert-warning font-weight-bolder">
-                                          Lengkapi dulu data ujian dengan benar.
+                                       <div className="alert alert-warning font-weight-bolder">
+                                          {(this.state.formatName ? this.state.formatName : 'Lengkapi dulu data ujian dengan benar.')}
                                        </div>
-                                    }
-                                    {this.state.formatName &&
-                                       <Fragment>
-                                          <textarea className="form-control alert alert-warning font-weight-bolder d-block overflow-hidden" rows="3"
-                                             ref={(textarea) => this.textArea = textarea}
-                                             value={this.state.formatName}
-                                          />
-                                       </Fragment>
-                                    }
                            </div>
                            <div className="form-group">
                                  <button onClick={this.copyToClipboard} className="btn btn-success btn-block btn-lg" disabled={!this.state.formatName}>
